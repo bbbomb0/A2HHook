@@ -1,0 +1,9 @@
+id=a2h_hook
+name=A2H 音乐触感
+version=v2.0.0-lite
+versionCode=2000
+author=bb_bomb
+description=Lite v2 · 动态 HAL 适配 · 扬声器原厂音乐触感 · 全局/白名单 · 多路由扩展架构
+webui=webroot
+webuiIcon=webui.png
+build_id=2000-lite-v2-dynamic

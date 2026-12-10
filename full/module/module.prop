@@ -1,0 +1,9 @@
+id=a2h_hook
+name=A2H 音乐触感
+version=v3.0.0
+versionCode=3000
+author=bb_bomb
+description=v3 · 混合双路径 + 隔离 TDM Slot 2-3 硬件 DSP · 扬声器/后台并发/蓝牙/USB 全路由音乐触感 · 支持从 v2 原地覆盖升级
+webui=webroot
+webuiIcon=webui.png
+build_id=3000-v3-hybrid-dsp

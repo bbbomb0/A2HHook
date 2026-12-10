@@ -1,305 +1,196 @@
 <p align="center">
-  <img src="a2h-icon-512.png" alt="A2HHook" width="120">
+  <img src="a2h-icon-512.png" alt="A2H 音乐触感 / A2HHook" width="128" height="128">
 </p>
 
-<h1 align="center">A2HHook</h1>
+<h1 align="center">A2H 音乐触感 · A2HHook</h1>
 
 <p align="center">
-  <b>让 HyperOS 的音乐触感按你的规则工作</b><br>
-  <span>面向 REDMI K80 Ultra（代号 dali，K80U）的全局、白名单与后台音乐触感模块</span>
-</p>
-
-<p align="center">
-  <a href="https://github.com/bbbomb0/A2HHook/releases/latest"><img src="https://img.shields.io/github/v/release/bbbomb0/A2HHook?display_name=tag&label=release" alt="Release"></a>
-  <a href="https://github.com/bbbomb0/A2HHook/stargazers"><img src="https://img.shields.io/github/stars/bbbomb0/A2HHook?style=flat&label=stars" alt="Stars"></a>
-  <a href="https://github.com/bbbomb0/A2HHook/issues"><img src="https://img.shields.io/github/issues/bbbomb0/A2HHook" alt="Issues"></a>
-  <img src="https://img.shields.io/badge/KernelSU%20%2F%20Magisk-compatible-3DDC84" alt="KernelSU and Magisk">
-  <img src="https://img.shields.io/badge/version-v1.5.9.5-informational" alt="Version v1.5.9.5">
-  <img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue" alt="GPL-3.0-or-later">
+  <strong>Redmi K80 Ultra (<code>dali</code>) 全路由硬件音乐触感引擎：混合双路径声场触感（<code>v3.0.0</code>）&amp; 轻量原厂直通版（<code>v2.0.0-lite</code>）</strong>
 </p>
 
 <p align="center">
-  <a href="./README.md">简体中文</a> ·
-  <a href="https://github.com/bbbomb0/A2HHook/releases/latest">下载最新版本</a> ·
-  <a href="https://github.com/bbbomb0/A2HHook/issues">提交问题</a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg" alt="License: GPL-3.0-or-later"></a>
+  <img src="https://img.shields.io/badge/Android-15%20%7C%2016%20%7C%2017%20(HyperOS%202%2F3%2F4)-3DDC84.svg" alt="Android 15-17 / HyperOS 2-4">
+  <img src="https://img.shields.io/badge/Device-Redmi%20K80%20Ultra%20(dali)%20%7C%20MT6991%20%7C%20CS40L26A-FF6900.svg" alt="Redmi K80 Ultra dali / MT6991 / CS40L26A">
+  <img src="https://img.shields.io/badge/Root-KernelSU%20%7C%20ReSukiSU%20%7C%20Magisk-8A2BE2.svg" alt="KernelSU / ReSukiSU / Magisk">
+  <a href="https://github.com/bbbomb0/A2HHook/releases/tag/v3.0.0"><img src="https://img.shields.io/badge/Release-v3.0.0%20%2B%20v2.0.0--lite-brightgreen.svg" alt="Release v3.0.0 + v2.0.0-lite"></a>
 </p>
 
 ---
 
-## 目录
+**A2H 音乐触感（A2HHook）** 是专为 **Redmi K80 Ultra（代号 `dali`，MT6991 + Cirrus Logic CS40L26A 线性马达 + CS35L43 双扬声器）** 打造的纯用户态、100% 开源硬件音乐触感模块。
 
-- [简介](#简介)
-- [功能](#功能)
-- [默认白名单](#默认白名单)
-- [安装](#安装)
-- [使用说明](#使用说明)
-- [兼容性](#兼容性)
-- [从 v1.5.9 到 v1.5.9.5](#从-v159-到-v1595)
-- [发布文件与校验](#发布文件与校验)
-- [故障排查](#故障排查)
-- [反馈](#反馈)
-- [开发与验证](#开发与验证)
-- [许可证](#许可证)
+本仓库采用统一双版本 Monorepo 结构，在同一发布标签（[`v3.0.0`](https://github.com/bbbomb0/A2HHook/releases/tag/v3.0.0)）下同时提供：
 
-## 简介
+- **[`full/`](full/) — A2H 音乐触感 `v3.0.0`（推荐）**：**混合双路径架构**（Path 1 扬声器原厂直通 + Path 2 隔离 TDM Slot 2-3 硬件 DSP），完整支持**外放扬声器、后台并发播放、蓝牙耳机、USB-C 有线/DAC 全路由音乐触感**。
+- **[`lite/`](lite/) — A2HHook Lite `v2.0.0-lite`**：**纯动态 HAL 原厂轻量版**，专注**外放扬声器原厂音乐触感**，不驻留 DSP 采集管线，极简低开销；支持随时原地覆盖无损升级至 `v3.0.0`。
 
-A2HHook 是一个面向 **REDMI K80 Ultra（代号 dali，K80U）** 的 Root 音乐触感模块。它在系统音频 HAL 层识别音乐、视频、游戏和系统短音的生命周期，根据全局模式或 10 槽白名单决定何时启用 A2H 音乐触感。
+---
 
-模块提供 KernelSU、ReKernelSU、ReSukiSU 管理器使用的根目录安装流程，也在发布 ZIP 中提供 Magisk v20.4+ recovery 安装入口。模块 WebUI 与伴生 APK 共用同一套离线页面，不依赖网络服务、CDN 或额外后台守护进程。
+## 版本对比矩阵（v3.0.0 vs v2.0.0-lite）
 
-> 当前公开版本：**v1.5.9.5**（`versionCode=1595`）
+| 维度 | A2H 音乐触感 `v3.0.0`（[`full/`](full/)） | A2HHook Lite `v2.0.0-lite`（[`lite/`](lite/)） |
+| --- | --- | --- |
+| **模块版本 / `versionCode`** | `v3.0.0` / `3000` | `v2.0.0-lite` / `2000` |
+| **发布包文件名** | `a2h_hook_v3.0.0.zip` | `a2h_hook_v2.0.0-lite.zip` |
+| **发布包体积** | `2.14 MB`（`2,239,996` 字节，22 项） | `2.25 MB`（`2,361,802` 字节，19 项） |
+| **SHA-256** | `808432b52533d9ebf6a70a376b5d76d15488b45311896103bf0bcfe3a9319ad0` | `2df288bc20157f943816c1b0006979f826be8f601eb864032cc3bc6f9445356b` |
+| **核心架构** | **混合双路径**：Path 1 原厂直通 + Path 2 隔离 TDM Slot 2-3 硬件 DSP (`a2h_dsp`) | **单路径原厂直通**：纯动态 HAL 适配 (`a2hd` + `a2hctl` + `helper.dex`) |
+| **支持音频路由** | 外放扬声器、**蓝牙耳机（A2DP/BLE）、USB-C 耳机/DAC、3.5mm 模拟**、后台并发 | 外放扬声器原厂通路（全局 / 10 槽自定义白名单） |
+| **并发与隔离保护** | `CS35L43` 12 控项扬声器硬隔离 + `dsp_lease.lock` Non-Adoption + 通话零采集硬阻断 | 原厂 HAL 并发/后台策略控制 + 通话/非扬声器安全边界 |
+| **动态 HAL 适配** | Tier-0 / Tier-1 `dali` 15/15 动态解析，零硬编码 ROM 偏移 | Tier-0 / Tier-1 `dali` 15/15 动态解析，零硬编码 ROM 偏移 |
+| **伴侣应用 & WebUI** | 原生 Miuix `0.9.4` 伴侣 APK + 离线 WebUI 对齐（含 DSP / 路由 / 外观设置） | 原生 Miuix `0.9.4` 伴侣 APK + 离线 WebUI 对齐（精简原厂控制项） |
+| **快捷设置（QS）磁贴** | 支持（全局/白名单切换、后台音乐触感、长按直达伴侣界面） | 支持（全局/白名单切换、后台音乐触感、长按直达伴侣界面） |
+| **热更新 & 原地覆盖升级** | 支持 `hotinstall.sh` 与从 `v2.0.0-lite` **原地无损覆盖升级** | 共享同模块 ID / 包名 / 签名，可随时原地覆盖升级至 `v3.0.0` |
+| **适用人群** | 追求全路由（蓝牙/USB/外放/后台并发）完整硬件音乐触感的用户 | 仅需外放扬声器原厂音乐触感、偏好极简架构的用户 |
 
-> [!IMPORTANT]
-> A2HHook 会修改目标设备音频 HAL 的运行时行为。请只在自己能够恢复或救砖的设备上使用，并在刷入前保留模块禁用方式和重要数据备份。
->
-> [!WARNING]
-> 本项目不是通用 Android 音频增强器。当前公开目标是 REDMI K80 Ultra（代号 dali，K80U）；未列出的设备、深度修改过的 ROM、修改过的音频 HAL，以及与其他音频注入模块叠加的场景，都不能视为已验证兼容。
+---
 
-## 功能
+## 技术深度解析
 
-<details>
-<summary><b>全局模式与白名单</b></summary>
+### 1. Hybrid 2-Path 混合双路径架构（`v3.0.0`）
 
-- **全局模式**：对所有符合安全条件的普通应用启用音乐触感。
-- **白名单模式**：只匹配已启用的包名槽位。
-- 内置 6 个官方音乐应用包名，另有 4 个自定义槽位，共 10 槽。
-- 每个槽位独立开关；关闭槽位时保留包名，重新开启即可恢复。
-- WebUI、控制中心磁贴和 `config/packages.txt` 均可修改配置。
-- 配置提交使用原子事务、锁所有权和失败回滚，避免半写入状态。
-
-</details>
-
-<details>
-<summary><b>后台音乐触感</b></summary>
-
-- 选项名称为 **后台音乐触感**，默认关闭，默认行为遵循小米官方的跨应用暂停策略。
-- 开启后，后台白名单音乐与前台游戏、视频、浏览器、设置、桌面或普通应用同时使用扬声器时，仍可保持音乐触感。
-- 判定依据是活动应用、音轨生命周期和当前全局/白名单规则，不硬编码前台游戏包名。
-- 同一应用的多条扬声器流不会被误判为不同应用并发。
-- 锁屏、提示音、视频焦点变化和游戏进出场由事件驱动的 handoff/concurrent-latch 逻辑承接。
-
-</details>
-
-<details>
-<summary><b>游戏与低延迟音频</b></summary>
-
-- 识别 `FAST`、`DEEP_BUFFER`、`COMPRESS_OFFLOAD` 和 `AUDIO_OUTPUT_FLAG_SPATIALIZER` 等合法媒体/游戏输出。
-- 对部分不会向 HAL 下发 `appname` 的低延迟游戏，结合厂商 playback 事件与 AudioPolicy 输出生命周期补齐应用登记。
-- 通过真实应用 UID、`portId` 和 `session` 管理登记流，停止最后一条应用音轨后释放对应租约。
-- 不猜测前台应用、不硬编码游戏包名、不使用周期性 `dumpsys` 或 `ptrace` 维持功能。
-
-</details>
-
-<details>
-<summary><b>WebUI 与控制中心</b></summary>
-
-- 离线 Miuix / HyperOS 设置页风格，伴生 APK 和 Root 管理器复用同一份页面。
-- 全局模式切换时，应用白名单使用收起与拉起动画。
-- “关于”“支持我们”等底部页面支持单指下拉、速度/距离阈值关闭、回弹和返回栈清理。
-- 支持跟随系统、浅色、深色三种主题；减少动态效果时自动停止装饰动画。
-- 两枚控制中心磁贴：
-  - **A2H 全局音乐触感**：切换全局模式与白名单模式；
-  - **后台音乐触感**：切换跨应用保持策略。
-- 磁贴点击先反馈预测状态，再提交配置并读回确认；失败时自动恢复图标和状态。
-
-</details>
-
-<details>
-<summary><b>日志、升级与安全边界</b></summary>
-
-- WebUI 提供“日志记录”开关，可停止或恢复 `a2h_patch.log` 与 `action.log` 的持久写入。
-- 稳态 watcher 使用事件唤醒和有界健康探测，不在稳定状态下周期启动 native 检查。
-- 模块更新时不会预先卸载伴生 APK；相同签名的覆盖安装保留应用数据和已有 Root 授权。
-- 只有正式卸载模块时才清理伴生 APK 与模块固定运行时文件。
-- native 写入保留双写、I-cache 同步、完整校验和失败回滚。
-
-</details>
-
-## 默认白名单
-
-| 槽位 | 包名 | 默认状态 |
-| :---: | :--- | :---: |
-| 1 | `cn.kuwo.player` | 开启 |
-| 2 | `com.miui.player` | 开启 |
-| 3 | `com.luna.music` | 开启 |
-| 4 | `com.tencent.qqmusic` | 开启 |
-| 5 | `com.netease.cloudmusic` | 开启 |
-| 6 | `com.kugou.android` | 开启 |
-| 7–10 | 自定义包名 | 关闭 |
-
-第 7–10 槽可以填写任意需要匹配的普通应用包名。包名必须是 Android 实际包名，不能填写应用名称或带空格的显示文本。
-
-## 安装
-
-### 安装前
-
-1. 解锁 Bootloader，并确认设备已经 Root。
-2. 关闭会同时修改同一音频 HAL 或 A2H 策略的同类模块。
-3. 备份当前模块配置；升级会保留正常的白名单和策略文件，但仍建议保留回滚方案。
-
-### KernelSU / ReKernelSU / ReSukiSU
-
-1. 从 [GitHub Releases](https://github.com/bbbomb0/A2HHook/releases/latest) 下载 `a2h_hook_v1.5.9.5.zip`。
-2. 在 Root 管理器的模块页面选择 ZIP 安装。
-3. 重启设备。
-4. 打开模块 WebUI，确认 Root 授权和配置读取正常。
-5. 根据需要选择全局模式、白名单槽位和后台音乐触感。
-
-### Magisk
-
-发布 ZIP 包含 `META-INF/com/google/android/update-binary` 和 `#MAGISK` updater 标记，支持 Magisk v20.4 及以上 recovery 安装入口。通过 Magisk 模块页面安装时，按 Magisk 的提示完成安装并重启设备。
-
-KernelSU 系列管理器仍使用 ZIP 根目录的 `module.prop`、`customize.sh` 和 service 脚本，不需要额外转换 ZIP。
-
-### 伴生 APK 与 Root 授权
-
-伴生包名为 `io.github.bbbomb0.a2hhook`。首次从磁贴长按进入或首次读取配置时，Root 管理器可能显示授权请求。请允许该请求后重新打开伴生页面。
-
-覆盖升级使用保留数据的安装方式；签名不匹配时会保留旧 APK 并报告失败，不会先卸载旧版本。正式卸载模块时，`uninstall.sh` 才会执行伴生 APK 的清理。
-
-## 使用说明
-
-### WebUI
-
-- **全局模式开启**：所有符合安全边界的普通应用都可触发 A2H。
-- **全局模式关闭**：只有已启用槽位中的包名可触发 A2H。
-- **后台音乐触感开启**：后台命中的白名单音乐可在跨应用播放时继续触感。
-- **日志记录关闭**：停止持久写入详细日志，不会停用模块补丁或配置应用。
-- **强劲震感**：只控制 WebUI、按钮和磁贴操作的触感反馈，不改变音频判定。
-
-### 直接编辑配置
-
-Root 文件管理器可以编辑模块目录中的 `config/packages.txt`。每行一个包名，最多 10 行；前 6 行对应官方槽位，后 4 行对应自定义槽位。文件修改完成并保持稳定后，watcher 会自动规范化并热更新。
-
-推荐优先使用 WebUI 修改配置。直接编辑时不要同时保存多个临时版本，也不要删除 `config/package_states`、`config/state` 或 `config/game_auto_pause`。
-
-### 控制中心磁贴
-
-将以下磁贴添加到控制中心后，可以快速切换策略：
-
-- **A2H 全局音乐触感**：全局 ↔ 白名单。
-- **后台音乐触感**：遵循官方策略 ↔ 后台保持。
-
-长按任一磁贴可打开伴生 APK 内置 WebUI。
-
-## 兼容性
-
-| 项目 | 说明 |
-| :--- | :--- |
-| 目标设备 | REDMI K80 Ultra（代号 dali，K80U） |
-| 系统范围 | 运行时按 ELF/语义定位；公开验证覆盖 dali / K80U 的 HyperOS 4.0.0.7 Beta 与 HyperOS 3.0.302 |
-| 设计目标 | 兼容 HyperOS 2.x / 3.x / 4.x 的布局变化；每台设备仍需通过运行时门禁 |
-| Root | KernelSU、ReKernelSU、ReSukiSU；发布 ZIP 提供 Magisk v20.4+ recovery 入口 |
-| 架构 | ARM64（`arm64-v8a`） |
-| 音频实现 | 目标设备需使用可被运行时解析的 `audio.primary.*.so` |
-| 适配结论 | dali / K80U 的 HyperOS 3.0.302 已完成公开回归；其他 ROM 需在目标设备上完成门禁验证 |
-
-模块不会把未验证的 ROM 宣称为通用兼容。运行时解析遇到符号缺失、锚点缺失、重复命中、函数边界异常或所有权校验失败时，会拒绝写入并保留诊断信息。
-
-## 从 v1.5.9 到 v1.5.9.5
-
-### v1.5.9
-
-- 适配 dali / K80U HyperOS 4.0.0.7 Beta 的运行时 inline path，使用 ELF 符号和语义布局定位，不依赖固定 ROM profile。
-- 修复 WebUI 配置读取边界，确保日志开关、10 槽包名和槽位状态可以正确回读。
-- 新增运行日志开关，关闭后不再持久写入 `a2h_patch.log` 和 `action.log`。
-- 模式切换后对正在播放的媒体流即时重算；保留 AudioPolicy 端口、session、PID/starttime 所有权和单例 watcher。
-- 通过事件驱动 handoff、输出池重算和 guarded idle-clear，修复游戏往返、锁屏解锁和 APP 返回时的异常继承。
-
-### v1.5.9.5
-
-- 增加 Magisk v20.4+ recovery 的 `META-INF` 安装入口。
-- 全局模式切换增加应用白名单拉起/收回动画；关于等页面支持下拉关闭和回弹清理。
-- 模块更新或安装时不预先卸载伴生 APK，尽量保留原有 Root 授权和应用数据。
-- 将“游戏时启动后台音乐触感”统一命名为“后台音乐触感”，同步更新磁贴图标、标签、副标题和无障碍描述。
-- 修复锁屏、提示音、视频等场景的异常音乐触感。
-- 修复官方游戏与其他 APP 往返时的暂停音乐触感及触感回归。
-- 修复游戏/媒体 UID 的 AAudio session 原子发布：session 目录使用 `root:<实际 UID>` 和 `1730` 权限。
-
-## 发布文件与校验
-
-最新发布页：[A2HHook v1.5.9.5](https://github.com/bbbomb0/A2HHook/releases/tag/v1.5.9.5)
-
-| 文件 | 用途 |
-| :--- | :--- |
-| `a2h_hook_v1.5.9.5.zip` | KernelSU / ReKernelSU / ReSukiSU 模块安装包，也包含 Magisk recovery 入口 |
-| `companion/a2h_companion.apk` | 伴生 APK，随模块安装或升级处理 |
-
-当前公开 ZIP 的 SHA-256：
+- **Path 1 — 扬声器原厂直通**：当音频输出至内置扬声器且满足策略时，直接走系统原厂 `audio.primary.mediatek.so` -> `CS40L26A` 通路，保持最低功耗与原厂零额外延迟。
+- **Path 2 — 匿名 `pipefs` + 隔离 TDM Slot 2-3 硬件 DSP（`a2h_dsp`）**：当用户佩戴**蓝牙耳机 / USB 耳机 / DAC**，或处于多应用后台并发场景时，宿主纯 C DSP 经匿名 `pipefs` 实时接收 PCM（绝不落盘），完成独立实现的 Butterworth 双二阶滤波与自适应增益包络后，通过硬件 TDM 通路直驱线性马达。
 
 ```text
-2F18AB1C726BD6D819DBD12B301D982B0D10006D5C67D8D350251D4DEA4BABD8
+[媒体音频流]
+   ├─► Path 1 (外放原厂直通) ──► 动态 HAL 适配 (Tier-0/Tier-1) ──► CS40L26A 原厂 A2H
+   └─► Path 2 (蓝牙/USB/并发) ──► 匿名 pipefs ──► a2h_dsp (纯 C 双二阶滤波)
+                                                       │
+                                                       ▼
+                               DL3 ──► I2SOUT4_CH3/CH4 ──► CS40L26A ASP A2H Slot 2
+                                                       │
+                                       (CS35L43 12 控项扬声器硬隔离，耳机下零外放串音)
 ```
 
-安装前可以在 Windows PowerShell 中校验：
+### 2. Tier-0 / Tier-1 动态 HAL 解析（零硬编码偏移）
 
-```powershell
-Get-FileHash .\a2h_hook_v1.5.9.5.zip -Algorithm SHA256
+- 完全摒弃脆弱的固定 ROM 偏移表与版本号硬编码，通过运行期映射 HAL 的 **ELF 符号（Tier-0）** 与 **AArch64 指令控制流/语义锚点（Tier-1）** 动态派生目标地址。
+- 在 Redmi K80 Ultra (`dali`) **15/15** 跨版本归档固件（覆盖 HyperOS 2 / HyperOS 3 / HyperOS 4 / Android 15–17）上均通过静态与事务校验；任何锚点缺失、多命中或未知机器码均 **fail-closed 拒绝写入并全量回滚**。
+- 纯用户态事务写入配合双写与 EL0 I-cache 同步，**不修改 `system/` 或 `vendor/` 分区**，不依赖 Dobby 或 Zygisk 注入库。
+
+### 3. K80U TDM 硬件路由、12 控项扬声器隔离与安全租约
+
+- **TDM Slot 2-3 精准驱动**：直通 `DL3 -> I2SOUT4_CH3/CH4 -> CS40L26A ASP A2H Slot 2`，释放 `CS40L26A` 硬件音频触感 DSP 的真实低频响应与瞬态细节。
+- **12 控项 `CS35L43` 扬声器隔离**：在非外放场景启动 TDM 通路时，精确锁定左右/上下 `CS35L43` 功放 12 项关键混音与静音控项，杜绝耳机播放时扬声器漏音；停止或异常退出时原子恢复全部 ALSA 控项与 IRQ 状态。
+- **1.9 ms 内核无缝 ASP 恢复**：配合低开销状态机与内核级 ASP 快速恢复路径，消除切歌、系统按键震动或短提示音打断后的卡顿与掉振。
+- **`dsp_lease.lock` Non-Adoption 安全锁 & 隐私边界**：严格校验证书/PID/启动时间所有权，拒绝接管异常僵尸锁；检测到通话、语音或录音场景时硬阻断采集，100% 离线运行、零网络权限依赖、零遥测上报。
+
+---
+
+## 安装与原地无损升级指南
+
+### 环境要求
+
+- **设备**：Redmi K80 Ultra（`dali`，MT6991 + CS40L26A）
+- **系统**：HyperOS 2 / HyperOS 3 / HyperOS 4（Android 15 / 16 / 17）
+- **Root 管理器**：KernelSU / ReSukiSU / Magisk v20.4+
+
+### 全新安装
+
+1. 从 [GitHub Releases (`v3.0.0`)](https://github.com/bbbomb0/A2HHook/releases/tag/v3.0.0) 或下方蓝奏云镜像下载对应版本 ZIP（推荐 `a2h_hook_v3.0.0.zip`），核对 SHA-256。
+2. 在 **KernelSU / ReSukiSU / Magisk** 模块页选择 ZIP 刷入并**重启设备**。
+3. 重启后可通过以下任意方式管理：
+   - **伴侣应用**：桌面启动 **A2H 音乐触感**（若首次使用，请在 Root 管理器中授予 `io.github.bbbomb0.a2hhook` Root 权限）。
+   - **管理器 WebUI**：在 KernelSU / ReSukiSU 模块列表中点击本模块的 **WebUI** 图标。
+   - **控制中心磁贴**：在系统控制中心添加 **A2H 全局音乐触感** / **后台音乐触感** 磁贴（点击切换，长按直达伴侣界面）。
+
+### 从 `v2.0.0-lite` 原地无损覆盖升级至 `v3.0.0`
+
+- `v2.0.0-lite` 与 `v3.0.0` 使用完全相同的模块 ID（`a2h_hook`）、伴侣包名（`io.github.bbbomb0.a2hhook`）和签名证书。
+- **无需卸载旧版**：直接在 Root 管理器中刷入 `a2h_hook_v3.0.0.zip`（或通过 `hotinstall.sh` 热更新）并重启，即可**100% 保留**既有的 10 槽白名单、`config.json`、外观偏好与 Root 授权。
+
+### 安全回滚与卸载
+
+- **模块卸载**：在 Root 管理器中卸载模块并重启，`uninstall.sh` 将自动清理伴侣应用、运行时锁文件与临时状态，系统音频与马达状态完全还原。
+- **应急回滚脚本**（`v3.0.0`）：如调试期间需立即恢复原厂音频控项与 HAL 状态，可执行 `full/scripts/ROLLBACK.sh`。
+
+---
+
+## 从源码构建（Build From Source）
+
+### 构建依赖
+
+- **Android NDK**：`r26d`（通过 `ANDROID_NDK_HOME` 或本地工具目录提供）
+- **Android SDK**：API 35/36 Build-Tools 与 Platform-Tools（`adb`）
+- **JDK**：JDK 21
+- **Python**：Python 3.10+
+- **签名配置（可选）**：伴侣 APK 发布签名通过外部 `signing.properties` 或环境变量 `A2H_STORE_PASSWORD` / `A2H_KEY_PASSWORD` 注入；未配置时可按 Gradle 默认调试签名构建。
+
+### 构建 `v3.0.0`（`full/`）
+
+```bash
+cd full
+# 1. 编译原生 ARM64 二进制 (a2hd, a2hctl, a2h_dsp)、helper.dex、Miuix 伴侣 APK 并打包模块 ZIP
+python scripts/build.py
+
+# 2. 运行离线主机单元测试与发布包完整性门禁
+python scripts/verify_device.py host
+
+# 3. （可选）连接已 Root 的 K80U 设备运行全套只读/功能真机校验
+ANDROID_SERIAL=<your_device_serial> python scripts/verify_device.py all
 ```
 
-## 故障排查
+构建产物输出至 `full/build/out/a2h_hook_v3.0.0.zip`。
 
-### WebUI 显示“设备配置读取失败”
+### 构建 `v2.0.0-lite`（`lite/`）
 
-1. 确认 Root 管理器已向 `io.github.bbbomb0.a2hhook` 授权。
-2. 关闭伴生 APK 后重新打开，再点击“重新读取”。
-3. 确认模块目录中的 `config/state`、`config/packages.txt` 和 `config/package_states` 存在且可读。
-4. 如果是升级后出现，重启一次设备，让 service 重新应用配置。
+```bash
+cd lite
+# 编译原生 ARM64 二进制 (a2hd, a2hctl)、helper.dex、Miuix 伴侣 APK 并打包模块 ZIP
+python scripts/build.py
 
-### 开启后没有音乐触感
-
-1. 先切换到全局模式验证基础链路。
-2. 白名单模式下确认包名拼写、槽位开关和实际运行包名一致。
-3. 确认音频输出为扬声器；通话、耳机、蓝牙和系统安全门禁不会被绕过。
-4. 打开日志记录，重新触发一次音频事件，再查看模块日志。
-5. 如果 native 解析失败，不要反复强制写入；保留日志并提交问题。
-
-### 出现异常触感或应用切换后状态不对
-
-1. 确认没有同时启用其他修改音频 HAL 或音乐触感的模块。
-2. 先关闭后台音乐触感，重现一次官方策略，再根据需要重新开启。
-3. 重启设备后再次测试锁屏、提示音、视频和游戏往返场景。
-4. 提交问题时附上设备型号、完整 HyperOS 版本、Root 管理器版本、模块日志和复现步骤。
-
-
-### 已知限制
-
-- 模块只对扬声器路径和符合安全条件的普通应用音频生效；通话、耳机、蓝牙、振动流和系统保护路径不会被强行接管。
-- 不同 ROM 可能裁剪 ELF 符号、改变音频 HAL 布局或替换厂商事件格式。解析失败时模块应拒绝写入；请不要通过关闭校验强行使用。
-- Magisk recovery 入口和 KernelSU 系列管理器入口共用同一个发布 ZIP，但具体安装界面和 Root 授权流程由对应管理器决定。
-- 后台音乐触感属于可选策略。关闭时遵循小米官方的跨应用暂停行为，开启后才允许命中的后台白名单音乐继续触感。
-
-## 反馈
-
-请通过 [GitHub Issues](https://github.com/bbbomb0/A2HHook/issues) 提交问题，并附上：
-
-1. 设备型号、HyperOS 完整版本和 Android API；
-2. KernelSU / ReKernelSU / ReSukiSU / Magisk 版本；
-3. A2HHook 版本和当前全局/白名单、后台音乐触感设置；
-4. 复现步骤、预期结果和实际结果；
-5. 相关日志与截图。
-
-请不要在公开 Issue 中上传包含设备序列号、账号信息或其他个人数据的完整系统转储。
-
-## 开发与验证
-
-本仓库包含 native patcher、watcher、伴生 APK、离线 WebUI 和确定性打包脚本。开发检查可运行：
-
-```powershell
-python tests/static_regression.py --repo . --archive .\a2h_hook_v1.5.9.5.zip
-python tests/verify_module_zip.py .\a2h_hook_v1.5.9.5.zip `
-  --expected-version v1.5.9.5 --expected-code 1595
+# 运行主机单元测试
+python -m unittest discover -s tests
 ```
 
-发布 ZIP 使用 `package_module.py` 的固定清单生成，测试文件、设备归档和本地诊断文件不会进入模块包。Android 设备专用检查需要 `--adb` 和已连接的 Root 设备。
+构建产物输出至 `lite/build/out/a2h_hook_v2.0.0-lite.zip`。
 
-## 许可证
+> 也可在 `full/companion/` 或 `lite/companion/` 目录下直接运行 `./gradlew :app:testDebugUnitTest` 执行伴侣应用 JVM 单元测试。
 
-本项目以 [GNU General Public License v3.0 或更高版本](./LICENSE) 发布。GPL 授予的既有权利不能被追溯撤销；提交代码、文档或其他可受版权保护的内容前，请确认你有权提交，并接受项目的贡献审查规则。第三方组件和许可证说明见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。
+---
 
-## 相关链接
+## 下载渠道与社区
 
-- [最新 Release](https://github.com/bbbomb0/A2HHook/releases/latest)
-- [更新日志](./CHANGELOG.md)
-- [兼容性资料规范](./compatibility/README.md)
-- [问题反馈](https://github.com/bbbomb0/A2HHook/issues)
+| 渠道 | 版本 / 文件 | 链接 / 信息 |
+| --- | --- | --- |
+| **GitHub Release（推荐）** | `v3.0.0`（含 Full + Lite + `SHA256SUMS.txt`） | https://github.com/bbbomb0/A2HHook/releases/tag/v3.0.0 |
+| **蓝奏云镜像（Full `v3.0.0`）** | `a2h_hook_v3.0.0.zip` | https://a2hhook.lanzoub.com/iTk6f4jaukla（密码：`A2H`） |
+| **蓝奏云镜像（Lite `v2.0.0-lite`）** | `a2h_hook_v2.0.0-lite.zip` | https://a2hhook.lanzoub.com/i3xpo4hmqo8h（密码：`A2H`） |
+| **QQ 交流群** | 反馈、实机测试与版本通知 | `778505328` |
+
+### 发布包 SHA-256 校验值
+
+```text
+808432b52533d9ebf6a70a376b5d76d15488b45311896103bf0bcfe3a9319ad0  a2h_hook_v3.0.0.zip
+2df288bc20157f943816c1b0006979f826be8f601eb864032cc3bc6f9445356b  a2h_hook_v2.0.0-lite.zip
+```
+
+---
+
+## 致谢与开源许可
+
+### 特别鸣谢（支持者）
+
+衷心感谢以下社区伙伴对 A2HHook 研发、实机测试与持续迭代的大力支持：
+
+- **叶MiManchi** — https://www.coolapk.com/u/31719171
+- **三月未来可七** — https://www.coolapk.com/u/22949572
+- **凡a心** — https://www.coolapk.com/u/12028269
+
+### 开源组件与参考项目
+
+本项目站在优秀开源社区的肩膀上，向以下项目及贡献者致敬（完整版本、提交哈希与条款见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 与 [`licenses/`](licenses/)）：
+
+- **[Miuix](https://github.com/compose-miuix-ui/miuix)** (`Apache-2.0`) — 原生 HyperOS 风格 Jetpack Compose UI 组件库
+- **[KernelSU](https://github.com/tiann/KernelSU)** (`GPL-3.0-or-later`) — 液态玻璃底栏分层架构与离线 WebUI 虚拟接口参考
+- **[MikuRay](https://github.com/HatsuneMikuUwU/MikuRay)** (`GPL-3.0-or-later`) — 2D 弹性阻尼与过冲回弹物理交互参考
+- **[AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass)** (`Apache-2.0`) — 液态玻璃光学着色管线参考
+- **[Magisk](https://github.com/topjohnwu/Magisk)** (`GPL-3.0-or-later`) — 模块安装引导脚本 (`update-binary`)
+- **[MaterialKolor](https://github.com/jordond/MaterialKolor)** (`MIT` + `Apache-2.0`) — 动态配色算法
+- **[Lucide Icons](https://github.com/lucide-icons/lucide)** (`ISC` + `MIT`) — 矢量图标集
+
+### 许可证
+
+A2H 音乐触感（A2HHook）原创代码按 **[GNU General Public License v3.0 or later (`GPL-3.0-or-later`)](LICENSE)** 开源分发。任何再分发或衍生作品必须遵守 GPLv3+ 条款并公开对应源码；贡献合入规范见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。

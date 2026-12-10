@@ -1,64 +1,42 @@
-# Build outputs / release artifacts
-/build/
-/build_*/
-/.analysis/
-/compatibility_archive/
-/bin/*
-!/bin/a2h_apply
-!/bin/a2h_audio_watch
-/zygisk/
-/companion/build/
-*.o
-*.so
-*.a
-*.zip
-*.idsig
-
-# Local reverse-engineering / debug material
-/system/
-/vendor/
-/share_test/
-/_v100_extract/
-/碎/
-/dobby/
-
-# Commit the tested Dobby static lib only for optional legacy/diagnostic builds.
-/libs/*
-!/libs/include/
-!/libs/include/dobby.h
-!/libs/libdobby.a
-
-# Historical local notes and one-off repair helpers
-/A2HHook_v1.4.0_release_and_fix.md
-/A2HHook_手机端修复说明.md
-/build_a2h.bat
-/fix_a2h_ksu_crash.sh
-/src/a2h_zip.c
-/src/patcher.c
-/src/wrapper.c
-
-# Logs / temporary runtime files
-*.log
-*.tmp
-*.bak
-*.bak_*
-
-# Python caches
-__pycache__/
-*.py[cod]
-
-# IDE
-.vs/
-.vscode/
+# Build outputs & Gradle caches
+build/
+**/build/
+.gradle/
+**/.gradle/
+.kotlin/
+**/.kotlin/
 .idea/
-*.swp
-*.swo
-*~
+*.iml
 
-# OS files
+# Local SDK / signing / secrets
+**/local.properties
+*.jks
+*.keystore
+signing*.properties
+*.p12
+*.pem
+
+# Compiled binaries & packaged archives
+*.apk
+*.aab
+*.zip
+*.tar
+*.tar.gz
+*.dex
+*.so
+*.o
+*.a
+
+# Python caches & logs
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.log
+
+# Local working / temporary directories
+.work/
+**/.work/
+.tmp*
+.release_stage*
 .DS_Store
 Thumbs.db
-__MACOSX/
-
-# Planning files are local working memory, not release source
-.planning/

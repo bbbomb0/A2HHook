@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-theme-mode="system" data-accent="blue">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: ksu:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" id="mt" content="#000000">
+<title>A2HHook Lite</title>
+<style>
+:root{--bg:#F7F7F7;--card:#FFFFFF;--well:#F2F3F5;--high:#E8E8E8;--hi:#E4E6EA;--div:#E0E0E0;--bar:#f7f7f7d1;--dock:#ffffffd6;--dr:#ffffffeb;--t1:#000;--t2:#0009;--t3:#0006;--stitle:#8C93B0;--ac:#3482FF;--ac-soft:#EAF2FF;--at:#3482FF;--wave-b:#28A8F5;--sw-off:#E6E6E6;--ok:#22B563;--os:#E7F7EE;--wn:#EB8A0F;--ws:#FFF3E0;--er:#E94634;--es:#FDF6F4;--sc:#0005;--sc1:0 2px 10px #00000006;--sd1:0 10px 30px #0002;--s1:cubic-bezier(.34,1.38,.42,1);--s2:cubic-bezier(.22,1,.36,1);--s3:cubic-bezier(.32,1.18,.28,1);--s4:cubic-bezier(.2,.8,.2,1);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--ti:0;--si:0}
+[data-theme="dark"]{color-scheme:dark;--bg:#000000;--card:#242424;--well:#18181A;--high:#242424;--hi:#2D2D2D;--div:#393939;--bar:#000c;--dock:#242424c7;--dr:#fff2;--t1:#F2F2F2;--t2:#fff8;--t3:#fff6;--stitle:#787E96;--ac:#277AF7;--ac-soft:#2B3B54;--at:#4788FF;--wave-b:#38B2FA;--sw-off:#505050;--ok:#30D158;--os:#162B1E;--wn:#FFA726;--ws:#2D2112;--er:#F12522;--es:#2E0603;--sc:#0009;--sc1:none;--sd1:0 12px 34px #0009}
+[data-accent="teal"]{--ac:#0EA5E9;--ac-soft:#E0F2FE;--at:#0284C7;--wave-b:#22C55E}[data-theme="dark"][data-accent="teal"]{--ac:#38BDF8;--ac-soft:#153042;--at:#7DD3FC;--wave-b:#34D399}
+[data-accent="green"]{--ac:#22B563;--ac-soft:#E7F7EE;--at:#1B9350;--wave-b:#0EA5E9}[data-theme="dark"][data-accent="green"]{--ac:#30D158;--ac-soft:#162B1E;--at:#5CE07E;--wave-b:#38BDF8}
+[data-accent="purple"]{--ac:#7C4DFF;--ac-soft:#F0EAFF;--at:#6B38FB;--wave-b:#3482FF}[data-theme="dark"][data-accent="purple"]{--ac:#9D7BFF;--ac-soft:#2A2242;--at:#C4B0FF;--wave-b:#4788FF}
+[data-accent="orange"]{--ac:#FF6B35;--ac-soft:#FFF0E8;--at:#E0521F;--wave-b:#F59E0B}[data-theme="dark"][data-accent="orange"]{--ac:#FF8559;--ac-soft:#382018;--at:#FFB094;--wave-b:#FBBF24}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--t1);font:14px/1.45 "MiSans",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+body{min-height:100dvh;padding:calc(8px + var(--st)) 12px calc(108px + var(--sb))}body.mo,.tb-h,.card,.hero,.app-group,.acc,.hs,.ai0,.cb,.ai,.swp{overflow:hidden}
+button,input{font:inherit;color:inherit}button{appearance:none;border:0;background:0;padding:0;cursor:pointer}button:disabled{opacity:.42}[hidden]{display:none!important}
+svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2}
+.tn{font-variant-numeric:tabular-nums}.mn{font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.fx{display:flex;align-items:center}.fc{display:flex;flex-direction:column}.jb{justify-content:space-between}.g6{gap:6px}.g8{gap:8px}.g10{gap:10px}.g12{gap:12px}.fw{flex-wrap:wrap}.fn,.ib,.icb,.sw,.chp,.rec,.ai,.ch,.ar,.pv,.d0,.sp,.bg{flex:none}.m0{min-width:0;flex:1}
+.app{width:min(100%,640px);margin:0 auto}.pnl{gap:12px;animation:pin .26s var(--s2) both}.pr{transition:transform .18s var(--s4)}.pr:active{transform:scale(.965)}
+.hs,.ht,.hy,.seg,.seg button,.sw,.swr,.app-row,.ai,.ai img,.swp,.np,.nb{position:relative}
+.hc,.hv,.sw input,.sw .st,.ai span,.swb{position:absolute;inset:0}.hc,.hv,.sth,.swr svg,.swb,.nw,.nt,.tst{pointer-events:none}
+.tb-m,.tb-s,.kvv,.an,.apkg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp,.bg,.htag,.herr button,.sw .st,.cb,.cf,.ban button,.sin,.chp,.ra,.shh,.tst{border-radius:999px}
+.ib,.scl,.sd,.htag::before,.sw .sk,.sd0,.d0{border-radius:50%}
+.ib,.icb,.scl,.ai,.ai span,.sd0{display:grid;place-items:center}.sp,.bg,.htag,.chp,.btn,.rec{display:inline-flex;align-items:center;white-space:nowrap}
+.card,.hero,.app-group,.acc,.sth,.ban button,.chp,.rec,.shc,.shi,.tst{background:var(--card)}
+.card,.hero,.app-group,.acc,.seg,.sth,.btn,.sin,.shi{border:none}.card,.hero,.app-group,.acc,.rec{box-shadow:var(--sc1)}
+.ib.xs,.sp,.bg,.htag.mu,.seg,.icb.mu,.kv,.rmi,.btn,.cb,.app-det,.oc,.hm0,.tc,.lb{background:var(--well)}
+.sp.dm,.bg.ac,.htag,.icb,.btn.soft,.ban,.chp.on,.ra,.nt{background:var(--ac-soft)}
+.sp.dm,.bg.ac,.htag,.icb,.btn.soft,.chp.on,.ra,.kvv.ac,.rmm,.oc span,.nb[aria-selected="true"],.si0.on .sl0{color:var(--at)}
+.sp.ok,.bg.ok,.htag.ok,.icb.ok{background:var(--os);color:var(--ok)}.kvv.ok,.ll.ok,.tst.ok{color:var(--ok)}
+.sp.bz,.bg.wn,.htag.wn{background:var(--ws);color:var(--wn)}.ll.wn{color:var(--wn)}
+.sp.er,.bg.er,.htag.er,.icb.er,.herr,.btn.d{background:var(--es);color:var(--er)}.pt.er,.ll.er,.tst.er{color:var(--er)}
+.tb-s,.ib.xs,.sp,.bg,.hm,.mh,.seg button,.cs,.ps,.pv,.kk,.note,.rmd,.scl,.chp,.apkg,.app-det-info,.oc b,.hm0,.lb,.nb,.shb p,.sl0{color:var(--t2)}
+.tb-m,.tb-l,.sp,.bg,.small-title,.st-btn,.htag,.herr button,.ct,.kvv,.rmt,.btn,.ban button,.chp.on,.ra,.oc span,.swp,.tc,.nb,.sht,.tst{font-weight:600}
+.tb-s,.herr,.cs,.ps,.kvv,.note,.ban,.chp{font-size:12.5px}.tb-m,.sht{font-size:18px}.ct,.pt{font-size:15.5px;line-height:1.3}.hh,.sp,.htag,.apkg,.app-det-info,.oc span,.hm0,.shc,.sh-foot{font-size:11.5px}.bg,.kk,.rmm,.lb,.nb,.sl0{font-size:11px}
+.herr,.icb,.kv,.rmi,.btn,.ai,.app-det,.lb,.si0{border-radius:12px}
+.topbar,.np{backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%)}
+.topbar{position:sticky;top:0;z-index:30;margin:calc(-8px - var(--st)) -12px 6px;padding:calc(10px + var(--st)) 16px 10px;background:var(--bar);transition:padding .22s var(--s2)}.topbar.compact{padding:calc(8px + var(--st)) 16px 8px}.tb-r{min-height:36px}
+.tb-m{opacity:0;transform:translateY(4px);letter-spacing:-.01em;transition:opacity .18s,transform .22s var(--s2)}.topbar.compact .tb-m{opacity:1;transform:none}
+.tb-h{max-height:74px;margin-top:6px;transition:max-height .24s var(--s2),opacity .18s,margin .24s var(--s2)}.topbar.compact .tb-h{max-height:0;opacity:0;margin-top:0}
+.tb-l{font-size:28px;letter-spacing:-.015em;line-height:1.18}.tb-s{margin-top:3px}
+.ib,.btn,.tc,.acc-head,.pref,.chp,.seg button,.nb{transition:background .16s,color .18s,transform .18s var(--s4)}
+.ib{width:36px;height:36px}.ib:active{background:var(--well);transform:scale(.92)}.ib svg,.icb svg,.nb svg{width:19px;height:19px}.ib.xs{width:32px;height:32px}
+.sp,.htag{padding:4px 10px;gap:5px}.sd,.htag::before{width:6px;height:6px;background:currentColor}.sp.bz .sd,.htag.wn::before{animation:pd 1.1s infinite}.bg{padding:3px 9px}
+.card,.app-group,.acc{border-radius:18px}.hero{border-radius:24px;user-select:none}
+.small-title,.st-btn{padding:8px 16px 2px;font-size:13px;color:var(--stitle)}.st-btn{width:100%;padding-bottom:4px;text-align:left}.st-btn .ch{color:var(--stitle)}
+.seg,.np,.kvg,.og,.tr,.ab{display:grid}.seg,.np{grid-template-columns:repeat(3,1fr)}.sin,.shi,.swp,.acc-head,.pref,.st-btn,.hc,.hv,.ai img{width:100%}.hc,.hv,.cf,.ai img{height:100%}.btn,.swp,.nb,.nw,.sbk{justify-content:center}.nw,.sbk,.tst{position:fixed}.lb,.shc{overflow:auto;white-space:pre-wrap;word-break:break-all}.card .acc{border-radius:0;box-shadow:none}
+.hs{min-height:178px;padding:16px 16px 14px;justify-content:space-between;gap:14px;cursor:pointer}.hv{background:radial-gradient(125% 95% at 84% 16%,transparent 24%,var(--card) 112%);opacity:.78}.ht{z-index:2;gap:4px}
+.htag.ok::before{animation:pd 2.2s infinite}.hh,.sh-foot{color:var(--t3)}.hl{font-size:22px;font-weight:700;line-height:1.25;margin:10px 0 0;letter-spacing:-.01em}.hm{font-size:13px;margin-top:2px}
+.herr{margin-top:10px;padding:10px 12px}.herr button{padding:5px 11px;background:var(--er);color:#fff;font-size:12px}
+.hy{z-index:2;padding:0 16px 16px;gap:8px}.mh{font-size:12px;padding:0 2px}
+.seg{padding:4px;border-radius:15px}
+.sth{position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/3);border-radius:11px;box-shadow:0 2px 8px #0001;transform:translateX(calc(var(--si)*100%));transition:transform .32s var(--s3)}
+[data-theme="dark"] .sth{background:#36363A;box-shadow:0 2px 8px #0005}
+.seg button{z-index:1;height:38px;font-size:13.5px;font-weight:500;border-radius:11px}.seg button[aria-pressed="true"]{color:var(--ac);font-weight:650}.seg[data-mode="off"] button[aria-pressed="true"]{color:var(--t1)}
+.acc-head,.pref{text-align:left}.acc-head{padding:15px 16px}.acc-head:active,button.pref:active,.si0:active{background:var(--well)}
+.ch,.ar{width:16px;height:16px;color:var(--t3)}.ch{transition:transform .28s var(--s2)}.acc.open>.acc-head .ch,.ab0.open>.st-btn .ch,.sy0.open .ch{transform:rotate(90deg)}
+.ab{grid-template-rows:0fr;transition:grid-template-rows .32s var(--s2)}.acc.open>.ab,.ab0.open>.ab{grid-template-rows:1fr}
+.ai0{min-height:0;opacity:0;transition:opacity .2s}.acc.open>.ab>.ai0,.ab0.open>.ab>.ai0{opacity:1}
+.ap{padding:12px 16px 15px;border-top:.75px solid var(--div);gap:10px}#acc-sysDrawer{margin-top:0;transition:margin-top .28s var(--s2)}#acc-sysDrawer.open{margin-top:10px}
+.icb{width:38px;height:38px}.cs,.ps{line-height:1.4;margin-top:2px}
+.kvg,.tr{gap:8px}.kvg{grid-template-columns:repeat(2,minmax(0,1fr))}.kvg.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.og,.tr{grid-template-columns:repeat(4,minmax(0,1fr))}.og{gap:6px}
+.kv{padding:10px 12px;min-width:0}.kv.s2{grid-column:1/-1}.kvv{margin-top:3px}.note{line-height:1.5;margin:0}
+.rmi{padding:11px 12px;gap:4px}.rmt{font-size:13.5px}.rmd{font-size:12px;line-height:1.45}
+.btn{gap:6px;height:38px;padding:0 14px;font-size:13px}.btn:active{background:var(--hi);transform:scale(.97)}.btn.p,.swp{background:var(--ac);color:#fff}.btn.sm{height:30px;padding:0 11px;border-radius:10px;font-size:12px}.btn.f1{flex:1}
+.sw{display:inline-block;width:49px;height:28px;cursor:pointer}.sw input{opacity:0;margin:0;cursor:pointer}.sw .st{background:var(--sw-off);transition:background .24s}
+.sw .sk{position:absolute;top:4px;left:4px;width:20px;height:20px;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .3s var(--s1);will-change:transform}
+.sw input:checked+.st{background:var(--ac)}.sw input:checked~.sk{transform:translateX(21px)}.sw:active .sk{transform:scale(1.127)}.sw:active input:checked~.sk{transform:translateX(21px) scale(1.127)}
+.pref{min-height:56px;padding:13px 16px}.pt{font-weight:500}.pv{font-size:13px}
+.cap-h{flex-direction:column;align-items:stretch;gap:10px}.cb{height:6px}.cf{width:0;background:var(--ac);transition:width .38s var(--s2),background .2s}.cf.wn{background:var(--wn)}.cf.fl{background:var(--er)}
+.ban{padding:12px 14px;border-radius:16px;line-height:1.45}.ban button{padding:6px 12px;color:var(--at);font-size:12px}
+.swr svg{position:absolute;left:14px;width:16px;height:16px;color:var(--t3)}.sin{height:42px;padding:0 40px;background:var(--high);outline:0}.sin::placeholder{color:var(--t3)}
+.scl{position:absolute;right:8px;width:26px;height:26px;background:var(--hi);font-size:15px}
+.chs,.rst{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.chs::-webkit-scrollbar,.rst::-webkit-scrollbar{display:none}
+.chp{height:32px;padding:0 13px;font-weight:500;gap:5px}.sy0 .ch{width:14px;height:14px}
+.rec{padding:9px 12px 9px 10px;border-radius:16px;gap:9px;text-align:left}.ra{font-size:12px;padding:3px 8px}
+.app-row{padding:11px 16px;content-visibility:auto;contain-intrinsic-size:auto 66px}.app-row+.app-row::before{content:"";position:absolute;left:68px;right:16px;top:0;height:.75px;background:var(--div)}
+.app-tap{cursor:pointer}.ai{width:40px;height:40px;font-size:15px;font-weight:700;color:#fff}.ai.sm{width:34px;height:34px;border-radius:10px;font-size:13px}.ai img{z-index:1;object-fit:cover}
+.an{font-size:15px;font-weight:500}.apkg{margin-top:1px}.app-det{margin-top:10px;padding:10px 12px;gap:8px;animation:detIn .18s var(--s2) both}.app-det-info{word-break:break-all;line-height:1.45}
+.oc{padding:8px 6px;border-radius:10px;text-align:center}.oc b{display:block;font-size:10px;font-weight:500}.oc span{display:block;margin-top:2px}
+.hm0{padding:8px 11px;border-radius:10px}.swp{height:44px;border-radius:13px}.swb{background:linear-gradient(90deg,transparent,#fff6,transparent);transform:translateX(-100%)}.swp.go .swb{animation:sr .52s ease-out}
+.tc{height:38px;border-radius:11px;font-size:12px}.tc:active{background:var(--hi);transform:scale(.95)}
+.lb{max-height:230px;padding:10px 12px;line-height:1.55}
+.nw{left:0;right:0;bottom:calc(14px + var(--sb));z-index:40;display:flex;padding:0 16px}
+.np{pointer-events:auto;width:min(100%,332px);padding:5px;border-radius:28px;background:var(--dock);border:1px solid var(--dr);box-shadow:var(--sd1)}
+.nt{position:absolute;inset:5px auto 5px 5px;width:calc((100% - 10px)/3);border-radius:22px;transform:translateX(calc(var(--ti)*100%));transition:transform .32s var(--s3)}
+.nb{z-index:1;height:46px;align-items:center;gap:2px}
+.sbk{inset:0;z-index:70;background:var(--sc);display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .22s}.sbk.open{opacity:1;pointer-events:auto}
+.sh{width:min(100%,640px);max-height:86dvh;overflow:auto;border-radius:28px 28px 0 0;background:var(--bg);padding:10px 14px calc(22px + var(--sb));transform:translateY(100%);transition:transform .36s var(--s2)}.sbk.open .sh{transform:translateY(0)}
+.shh{width:36px;height:4px;background:var(--div);margin:0 auto 12px}.sht{padding:0 4px}.shb{gap:12px;margin-top:14px;font-size:13.5px;line-height:1.5}.shb p{margin:0}
+.shc{margin:0;padding:12px;border-radius:14px;max-height:42dvh}.shi{height:44px;padding:0 14px;border-radius:14px;outline:0}.sha{display:flex;gap:10px;margin-top:4px}.sha .btn{flex:1;height:42px;font-size:13.5px}
+.si0{align-items:center;gap:6px;flex:1;padding:6px 2px}.sd0{width:32px;height:32px;color:#fff;transition:transform .22s var(--s1)}.sd0 svg{width:16px;height:16px;opacity:0;transition:opacity .16s}
+.si0.on .sd0{transform:scale(1.08);box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--ac)}.si0.on .sd0 svg{opacity:1}.d0{width:12px;height:12px;display:inline-block;vertical-align:-1px;margin-right:5px}.sh-foot{text-align:center;padding:4px 0 2px}
+.tst{left:50%;bottom:calc(80px + var(--sb));z-index:90;transform:translate(-50%,14px) scale(.96);opacity:0;max-width:min(calc(100% - 28px),440px);padding:10px 16px;box-shadow:var(--sd1);font-size:13px;transition:opacity .2s,transform .28s var(--s3)}.tst.show{opacity:1;transform:translate(-50%,0) scale(1)}.shk{animation:shk .32s ease}
+@keyframes pin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes detIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}@keyframes pd{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.18)}}@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}@keyframes sr{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+[data-rm="1"] *,[data-rm="1"] *::before,[data-rm="1"] *::after{animation:none!important;transition:none!important}
+@media(max-width:380px){.og,.tr,.kvg.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<svg hidden aria-hidden="true"><symbol id="ir" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol></svg>
+<div class="app fc">
+<header class="topbar" id="topBar">
+<div class="tb-r fx jb g8"><span class="tb-m" id="topMini">A2HHook Lite</span><div class="fx g6 fn"><button class="sp pr tn" id="sp" aria-label="同步状态，点击刷新"><span class="sd"></span><span id="stx">连接中…</span></button><button class="ib" id="hAdd" hidden aria-label="手动添加应用包名"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="ib" id="tb" aria-label="外观与触感"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.7 1.6-1.6 0-.7-.8-1.5-.8-2.2 0-.9.7-1.6 1.6-1.6H16a6 6 0 0 0 6-6c0-4.4-4.5-8.6-10-8.6ZM8 10h.01M12 7h.01M16 10h.01"/></svg></button><button class="ib" id="ab" aria-label="关于 A2HHook Lite"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></button></div></div>
+<div class="tb-h"><div class="tb-l" id="topLarge">A2HHook Lite</div><div class="tb-s tn" id="topSub">连接中…</div></div>
+</header>
+<section class="pnl fc" id="p-console" role="tabpanel" aria-labelledby="tab-console">
+<div class="hero fc" id="hc">
+<div class="hs fc"><canvas class="hc" id="cv" aria-hidden="true"></canvas><div class="hv"></div><div class="ht fc"><div class="fx jb g8"><span class="htag tn" id="ht">准备中</span><span class="hh">轻点声场试触感</span></div></div><div class="ht fc"><h1 class="hl" id="hh">正在唤醒引擎</h1><div class="hm tn" id="hm">连接中…</div><div class="herr fx jb g10" id="he" hidden><span id="het"></span><button class="pr" id="hrp">重试探测</button></div></div></div>
+<div class="hy fc"><div class="seg" id="ms" data-mode="whitelist" role="group" aria-label="触感工作模式"></div><div class="mh tn" id="mh"></div></div>
+</div>
+<div class="small-title fx jb g8"><span>触感通路</span><span class="tn" id="rs"></span></div>
+<div class="fc g12" id="cAcc"></div>
+</section>
+<section class="pnl fc" id="p-apps" role="tabpanel" aria-labelledby="tab-apps" hidden>
+<div class="ban fx jb g10" id="gb" hidden><span>当前为全局模式，所有外放应用均会触发；以下名单已为你保留，切回白名单即刻生效。</span><button class="pr" id="swb">切回白名单</button></div>
+<div class="acc" id="cc">
+<button type="button" class="acc-head cap-h fx" id="ach-cap" aria-expanded="false" aria-controls="acc-b-cap"><div class="fx jb g10"><div class="m0"><div class="ct">音乐触感名单与容量</div><div class="cs tn" id="ct"></div></div><div class="fx g8 fn"><span class="bg ac mn" id="cb">0/624 B</span><svg class="ch"><use href="#ir"/></svg></div></div><div class="cb"><div class="cf" id="cf"></div></div></button>
+<div class="ab" id="acc-b-cap"><div class="ai0"><div class="ap fc"><p class="note tn" id="capDesc"></p><div class="fx g8 fw"><button class="btn soft f1 pr" id="apb">手动加包名</button><button class="btn f1 pr" id="rsb">恢复官方 6 款</button></div></div></div></div>
+</div>
+<div class="swr fx"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="sin" id="as" type="search" placeholder="搜索应用名称或包名" aria-label="搜索应用名称或包名"><button class="scl pr" id="asc" hidden aria-label="清除搜索">×</button></div>
+<div class="fc"><div class="chs" id="af" role="group" aria-label="应用筛选"></div><div class="ab0 fc" id="acc-sysDrawer"><div class="ab" id="acc-b-sysDrawer"><div class="ai0"><div class="card"><div class="pref fx jb g12"><div class="m0"><div class="pt">显示系统应用</div><div class="ps">默认隐藏系统应用，已自动保留小米音乐与已选项目</div></div><label class="sw"><input id="sysT" type="checkbox" role="switch" aria-checked="false" aria-label="显示系统应用"><span class="st"></span><span class="sk"></span></label></div></div></div></div></div></div>
+<div class="ab0 fc open" id="rcs"><button type="button" class="st-btn fx jb g8" id="ach-recs" aria-expanded="true" aria-controls="acc-b-recs"><span class="fx g8"><span>发现宝藏影音应用</span><span class="tn" id="rcc"></span></span><svg class="ch"><use href="#ir"/></svg></button><div class="ab" id="acc-b-recs"><div class="ai0"><div class="rst" id="rcp"></div></div></div></div>
+<div class="small-title fx jb g8"><span>应用列表</span><span class="tn" id="alc"></span></div>
+<div class="app-group" id="al"></div>
+</section>
+<section class="pnl fc" id="p-lab" role="tabpanel" aria-labelledby="tab-lab" hidden></section>
+</div>
+<nav class="nw" aria-label="主导航"><div class="np" id="np" role="tablist" aria-label="功能分区"><div class="nt"></div>
+<button class="nb fc pr" id="tab-console" data-t="console" role="tab" aria-selected="true" aria-controls="p-console"><svg viewBox="0 0 24 24"><path d="M2 12h3l2-5 3 10 3-8 2 5 2-2h5"/></svg><span>控制台</span></button>
+<button class="nb fc pr" id="tab-apps" data-t="apps" role="tab" aria-selected="false" aria-controls="p-apps"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>应用</span></button>
+<button class="nb fc pr" id="tab-lab" data-t="lab" role="tab" aria-selected="false" aria-controls="p-lab"><svg viewBox="0 0 24 24"><path d="M9 3h6m-5 0v5.5L4.8 18A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-3L14 8.5V3"/></svg><span>实验室</span></button>
+</div></nav>
+<div class="sbk" id="sbk" aria-hidden="true"><div class="sh" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="shh"></div><div class="fx jb g10"><div class="sht" id="sht"></div><button class="ib xs pr" id="shx" aria-label="关闭">×</button></div><div class="shb fc" id="shb"></div></div></div>
+<div class="tst" id="tst" role="status" aria-live="polite"></div>
+<script>
+(()=>{
+'use strict';
+const D=document,R=D.documentElement,JP=JSON.parse,JS=JSON.stringify,PR=v=>Promise.resolve(v),K=()=>window.ksu,CTL='/data/adb/modules/a2h_hook/bin/a2hctl',PRE=/^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+$/;
+const OFF='com.kugou.android,com.tencent.qqmusic,com.netease.cloudmusic,cn.kuwo.player,com.miui.player,com.luna.music'.split(','),OFFS=new Set(OFF),OFE=Object.fromEntries,OA=Object.assign;
+const COLL=typeof Intl!=='undefined'&&Intl.Collator?new Intl.Collator('zh-CN'):null,cmpZh=(a,b)=>COLL?COLL.compare(a,b):a.localeCompare(b,'zh-CN'),sp2=s=>s.split(',').map(x=>x.split(':'));
+const MED=OFE(sp2('com.netease.cloudmusic:网易云音乐,com.tencent.qqmusic:QQ 音乐,com.kugou.android:酷狗音乐,cn.kuwo.player:酷我音乐,com.miui.player:小米音乐,com.luna.music:汽水音乐,com.spotify.music:Spotify,com.apple.android.music:Apple Music,tv.danmaku.bili:哔哩哔哩,com.ss.android.ugc.aweme:抖音,com.maxmpz.audioplayer:Poweramp,com.salt.music:椒盐音乐,com.hiby.music:海贝音乐,com.ximalaya.ting.android:喜马拉雅,com.google.android.apps.youtube.music:YouTube Music'));
+const SO=sp2('a2h_support:Support:0x521,a2h_ui_enable:UIEnable:0x522,a2h_mode:Mode:0x523,a2h_level:Level:0x524,vibrator_status:VibStat:0x528,app_map:AppMap:0x530,app_map_head:MapHead:0x540,app_map_size:MapSize:0x548');
+const AC=sp2('blue:澎湃蓝:#3482FF:#277AF7:#28A8F5:#38B2FA,teal:晴空青:#0EA5E9:#38BDF8:#22C55E:#34D399,green:松石绿:#22B563:#30D158:#0EA5E9:#38BDF8,purple:星云紫:#7C4DFF:#9D7BFF:#3482FF:#4788FF,orange:落日橙:#FF6B35:#FF8559:#F59E0B:#FBBF24'),ACM=OFE(AC.map(a=>[a[0],a]));
+const HAP={tick:[18,'oneshot -a 10 90',[10]],click:[18,'prebaked 0',[16]],toggleOff:[18,'oneshot -a 11 105',[11]],toggle:[18,'waveform -a 10 130 22 0 16 220',[10,22,16]],ripple:[18,'waveform -a 12 140 16 0 22 215',[12,16,22]],thud:[18,'waveform -a 26 245 20 115',[28]],reject:[18,'waveform -a 18 220 26 0 22 255',[18,26,22]],sweep:[19,'waveform -a 30 65 18 0 42 145 18 0 52 220 20 0 60 255 75 155 55 65',[30,18,42,18,52,20,60,75,55]]};
+const HPRI=new Set(['click','toggle','toggleOff','ripple','thud','reject','sweep']);
+const MOCK={schema:2,sync_state:'verified_active',desired_revision:91,applied_revision:91,verified_revision:91,config:{schema:2,revision:91,mode:'whitelist',logging:true,whitelist:OFF.map(p=>({package:p,enabled:true})),routes:{speaker:{enabled:true},background:{enabled:false},bluetooth:{enabled:false,latency_offset_ms:180},usb:{enabled:false,latency_offset_ms:25}}},pool:{active_count:6,total_count:6,bytes_used:107,bytes_max:624,double_buffered:true},hal:{process:'android.hardware.audio.service-aidl.mediatek',pid:1452,elf_sha256:'e65ebef97c34c0dd7e1b586f683e742238d56bcfaa85715a8c6b1c630b603af8',build_id:'08e78e0180a6cc58c3419b13fb955b32',page_size:4096,resolver_tier:'tier0_tier1_dynamic',is_a2h_app_va:'0x3e46a0',rw_pool_va:'0x447af0',rw_tail_bytes:1304,tier1_offsets_ok:true,struct_offsets:OFE(SO.map(([k,,v])=>[k,v])),rollback_armed:true,restarts_recovered:0},hardware:{a2h_prop:2,haptics_source:'A2H',asp_a2h_slot:'0',a2h_level:8388607,dvl_algo_enable:false,svc_algo_enable:true},playback:{playing:true},routes:{speaker:{capability:'supported',active:true,verified:true,backend:'mtk_stock_a2h_tier0',latency_ms:12},background:{capability:'planned',active:false,latency_ms:12},bluetooth:{capability:'planned',active:false,latency_ms:180},usb:{capability:'planned',active:false,latency_ms:25}},last_error:null};
+const MLOGS=['[INFO] a2hd v2.0.0-lite epoll+pidfd','[HAL] build_id=08e78e0180a6cc58c3419b13fb955b32 is_A2H_app=0x3e46a0','[HAL] Tier-1 OK: 0x521..0x548','[CFG] rev=91 whitelist 6 apps 107/624B OK','[ALSA] Haptics Source=A2H SVC=on'];
+const $=i=>D.getElementById(i),on=(i,f)=>{const e=$(i);if(e)e.onclick=f;},tx=(i,t)=>{const e=$(i);if(e)e.textContent=t;},hm=(i,h)=>{const e=$(i);if(e)e.innerHTML=h;},sa=(e,k,v)=>e&&e.setAttribute(k,v),cl=(e,s)=>e.target.closest(s),qa=(e,s)=>e.querySelectorAll(s),ae=(e,t,f,o)=>e.addEventListener(t,f,o),pn=()=>performance.now(),M=(a,f)=>a.map(f).join(''),enc=new TextEncoder(),u8=s=>enc.encode(s).length,b64=s=>btoa(String.fromCharCode(...enc.encode(s)));
+const stg=(o,k,v)=>{try{return v===undefined?o.getItem(k):o.setItem(k,v);}catch(e){}},ls=(k,v)=>stg(localStorage,k,v),ss=(k,v)=>stg(sessionStorage,k,v);
+const pBytes=l=>{let n=0;for(const x of l)if(x.enabled&&x.package)n+=u8(x.package)+1;return n;};
+const pFit=(l,mb)=>l.length<=64&&(pBytes(l)+1)<=(mb||624);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kv=r=>M(r,([k,v,c,vc])=>`<div class="kv ${c||''}"><div class="kk">${k}</div><div class="kvv mn ${vc||''}" title="${esc(v)}">${esc(v)}</div></div>`);
+const sw=(a,c)=>`<label class="sw"><input type="checkbox" role="switch" ${a} ${c?'checked':''}><span class="st"></span><span class="sk"></span></label>`;
+const btn=(c,t,i='')=>`<button class="btn pr ${c}" ${i?`id="${i}"`:''}>${t}</button>`;
+const hue=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h;};
+const ico=(p,ch,sm)=>`<span class="ai ${sm?'sm':''}" style="background:hsl(${hue(p)} 52% 44%)"><span>${esc(ch)}</span>${demo?'':`<img src="ksu://icon/${encodeURIComponent(p)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`}</span>`;
+const CHV='<svg class="ch"><use href="#ir"/></svg>',ARR='<svg class="ar"><use href="#ir"/></svg>';
+const stH=(t,id='')=>`<div class="small-title fx jb g8"><span>${t}</span>${id?`<span class="tn" id="${id}"></span>`:''}</div>`;
+const mkSw=(id,t,s,c)=>`<div class="pref fx jb g12"><div class="m0"><div class="pt">${t}</div><div class="ps">${s}</div></div>${sw(`id="${id}" aria-label="${t}"`,c)}</div>`;
+const mkPref=(id,t,s,er)=>`<button class="pref fx jb g12" id="${id}"><div class="m0"><div class="pt${er?' er':''}">${t}</div><div class="ps">${s}</div></div>${ARR}</button>`;
+const mkAcc=(k,icId,icCls,icSvg,t,sId,sub,bId,bCls,bTx,body,op)=>`<div class="acc${op?' open':''}" id="acc-${k}"><button type="button" class="acc-head fx jb g12" id="ach-${k}" aria-expanded="${op?'true':'false'}" aria-controls="ab-${k}"><div class="fx g12 m0">${icSvg?`<span class="icb ${icCls}"${icId?` id="${icId}"`:''}><svg viewBox="0 0 24 24">${icSvg}</svg></span>`:''}<div class="m0"><div class="${icSvg?'ct':'pt'}">${t}</div><div class="${icSvg?'cs tn':'ps'}"${sId?` id="${sId}"`:''}>${sub}</div></div></div><div class="fx g8 fn">${bTx?`<span class="bg ${bCls}"${bId?` id="${bId}"`:''}>${bTx}</span>`:''}${CHV}</div></button><div class="ab" id="ab-${k}"><div class="ai0"><div class="ap fc">${body}</div></div></div></div>`;
+
+hm('cAcc',mkAcc('speaker','spkIc','','<path d="M11 5 6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>','扬声器原厂触感','spkSub','','spkBg','tn','检测中','<div class="kvg" id="spkKv"></div><p class="note">直连原厂 CS40L26 通路，不额外唤醒后台解码，外放音量越大震感越饱满。</p><div class="fx g8 fw">'+btn('soft f1','重新校验','srp')+btn('f1','管理应用名单','sga')+'</div>',0)+'<div id="extraRoutes" hidden></div>'+mkAcc('roadmap','','','<path d="m12 3 8 4.5-8 4.5-8-4.5L12 3zM4 12l8 4.5 8-4.5M4 16.5 12 21l8-4.5"/>','A2HHook 完整版路线图','','Lite 专注扬声器直驱 · 后台 / 蓝牙 / USB 预留扩展','rmBg','ac','规划中','<div class="fc g8" id="rmList"></div>',0));
+hm('p-lab',stH('实时遥测')+mkAcc('labHal','','','<path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2m3 5h6v6H9zm0-8v3m6-3v3m-6 16v3m6-3v3m5-14h3m-3 6h3M1 9h3m-3 6h3"/>','HAL 与动态偏移','lrs','','t1b','ok','Tier-0+1','<div class="kvg" id="hkg"></div><div class="kk">Tier-1 AudioALSAStreamManager 动态偏移 (8 项)</div><div class="og" id="og"></div>',0)+mkAcc('labHw','hwIc','','<path d="M2 12h2l2.5-6 3.5 12 3.5-10 2.5 7 2-3h4"/>','CS40L26 硬件状态','','原厂音频触感寄存器实时读数','hwBg','ok','A2H 激活','<div class="kvg c3" id="hwGrid"></div><div class="hm0 mn" id="ar"></div>',1)+stH('线性马达自检')+mkAcc('labLra','','','<rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3 8v8m18-8v8"/>','LRA 手感自检台','','振幅波形驱动 · 实测 CS40L26 手感','','ac','CS40L26','<button class="swp fx pr" id="swp"><span class="swb"></span><span>共振扫频自检 · 370 ms</span></button><div class="tr" id="tr"></div>',1)+stH('安全维护与日志','rbb')+'<div class="card">'+mkPref('rpb','重新探测并应用','刷新 HAL 符号解析并安全重同步',0)+mkPref('rlb','安全回滚至原厂','写回 160 B 原厂指令，不重启音频服务',1)+mkSw('lt','记录诊断日志','轮转保存于 a2h_v2.log，上限 256 KB',0)+mkPref('db','导出完整诊断报告','保存含 HAL 偏移、ALSA 状态与日志的诊断文件',0)+'</div>'+mkAcc('labLog','','mu','<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/>','实时诊断日志','lc','','','','','<div class="fx jb g8 fw"><div class="chs" id="lf" role="group" aria-label="日志筛选"></div><div class="fx g6 fn">'+btn('sm','刷新','lrf')+btn('sm','复制','lcp')+'</div></div><div class="lb mn" id="lb"></div>',0)+stH('更多')+'<div class="card">'+mkPref('goApp','外观与触感','浅色/深色、主题色、动效与马达反馈',0)+mkPref('goAbout','关于 A2HHook Lite','v2.0.0-lite · GPL-3.0-or-later · 开源许可',0)+'</div>');
+
+const ADEF={speaker:0,roadmap:0,cap:0,sysDrawer:0,recs:1,labHal:0,labHw:1,labLra:1,labLog:0,accentPick:0},AEL=k=>k==='cap'?'cc':k==='recs'?'rcs':'acc-'+k;
+const accS=(()=>{let o={...ADEF};try{const r=ss('a2h_v2_acc');if(r)o={...o,...JP(r)};}catch(e){}return o;})();
+let st=null,demo=0,tab='console',busy=0,aF='all',showSys=0,aQ='',expPkg='',lF='all',logs=[],apps=[],appMap=new Map(),appsOk=0,cTmr=0,sTmr=0,pTmr=0,pWl=null,seq=0,tTmr=0,hTs=0,hBusy=0,hPend=null,topC=0,hapOn=(ls('a2h_v2_haptics')||'on')!=='off'?1:0,rm=ls('a2h_v2_rm')||'auto';
+if(rm==='on')R.dataset.rm='1';
+
+hm('ms','<div class="sth"></div>'+M(sp2('global:全局,whitelist:白名单,off:暂停'),([m,l])=>`<button data-m="${m}" aria-pressed="false">${l}</button>`));
+hm('af',M(sp2('all:全部,enabled:已启用,media:音乐与影音'),([k,l],i)=>`<button class="chp pr ${i?'':'on'}" data-f="${k}" aria-pressed="${i?'false':'true'}">${l}</button>`)+`<button type="button" class="chp sy0 pr" id="ach-sysDrawer" aria-expanded="false" aria-controls="acc-b-sysDrawer"><span id="sysTrigTx">系统应用 · 关</span>${CHV}</button>`);
+hm('lf',M(sp2('all:全部,err:错误,warn:警告,hal:HAL,cfg:CFG'),([k,l],i)=>`<button class="chp pr ${i?'':'on'}" data-lf="${k}" aria-pressed="${i?'false':'true'}">${l}</button>`));
+hm('tr',M(sp2('tick:TICK 轻触,click:CLICK 干脆,thud:THUD 闷响,reject:REJECT 提示'),([k,l])=>`<button class="tc" data-ht="${k}" aria-label="测试 ${l} 触感">${l}</button>`));
+
+const br=()=>K()?.exec?{k:0,o:K(),f:K().exec}:window.KSU?.exec?{k:1,o:window.KSU,f:window.KSU.exec}:typeof window.exec==='function'?{k:2,o:window,f:window.exec}:null;
+const callB=(b,cmd,ms)=>new Promise((res,rej)=>{let d=0;const cb='__a2h_'+(++seq)+'_'+Date.now(),tm=setTimeout(()=>end(rej,new Error('timeout')),ms||9e3),end=(fn,v)=>{if(!d){d=1;clearTimeout(tm);try{delete window[cb];}catch(e){window[cb]=undefined;}fn(v);}},tk=r=>{if(r?.then)r.then(v=>end(res,v),e=>end(rej,e));else if(r!=null)end(res,r);};window[cb]=(code,stdout,stderr)=>end(res,{code,stdout,stderr});try{if(!b.k){try{tk(b.f.call(b.o,cmd,'{}',cb));}catch(e){try{tk(b.f.call(b.o,cmd,cb));}catch(e2){tk(b.f.call(b.o,cmd));}}}else if(b.k===2)tk(b.f.call(b.o,cmd,(...a)=>end(res,a.length<=1?a[0]:{code:a[0],stdout:a[1],stderr:a[2]})));else tk(b.f.call(b.o,cmd,{}));}catch(e){end(rej,e);}});
+const norm=r=>r==null?{stdout:''}:typeof r==='string'?((()=>{try{const p=JP(r);if(p&&typeof p==='object')return norm(p);}catch(e){}return {code:0,stdout:r};})()):{code:r.code??r.exitCode??r.errno,stdout:String(r.stdout??r.out??r.output??''),stderr:String(r.stderr??r.err??'')};
+async function xR(cmd,ms){const b=br();if(!b)throw new Error('NO_KSU');const mk='__A2H_RC_'+(++seq)+'__',sq="'"+String('( '+cmd+'\n); __r=$?; printf "\\n'+mk+'%s\\n" "$__r"; exit 0').replace(/'/g,"'\"'\"'")+"'",r=norm(await callB(b,'sh -c '+sq,ms)),i=r.stdout.lastIndexOf(mk);if(i<0)throw OA(new Error(r.code?'exit '+r.code:'status missing'),{code:r.code});const m=r.stdout.slice(i+mk.length).match(/^(-?\d+)/),code=m?+m[1]:1,out=r.stdout.slice(0,i).replace(/\r?\n$/,'');if(code)throw OA(new Error(code===73?'配置已更新':code===79?'白名单池已满':'exit '+code),{code,stdout:out,stderr:r.stderr});return {code,stdout:out,stderr:r.stderr};}
+async function ctl(a,body){if(demo)return mC(a,body);const {stdout}=await xR(body!==undefined?`printf '%s' '${b64(JS(body))}' | base64 -d | ${CTL} ${a}`:`${CTL} ${a}`,1e4);if(a[0]==='d'){try{return JS(JP(stdout),null,2);}catch(e){return stdout;}}return JP(stdout.trim());}
+function mC(a,b){const s=JP(JS(st||MOCK)),sy=()=>{const w=s.config.whitelist;s.config.revision++;s.desired_revision=s.applied_revision=s.verified_revision=s.config.revision;s.pool.total_count=w.length;s.pool.active_count=w.filter(x=>x.enabled).length;s.pool.bytes_used=pBytes(w);s.sync_state=s.config.mode==='off'?'ready_idle':'verified_active';s.routes.speaker.active=s.config.mode!=='off';s.hardware.haptics_source=s.config.mode==='off'?'Off':'A2H';},k=a.split(' ')[0];if(k==='status')return PR(s);if(k==='set-mode'){s.config.mode=a.split(' ')[1];sy();MLOGS.push(`[CFG] mode=${s.config.mode} rev=${s.config.revision} OK`);return PR(s);}if(k==='commit'){if(b.whitelist){if(!pFit(b.whitelist,s.pool.bytes_max))return Promise.reject(OA(new Error('白名单池已满'),{code:79}));s.config.whitelist=b.whitelist;}if(b.mode)s.config.mode=b.mode;if(typeof b.logging==='boolean')s.config.logging=b.logging;sy();MLOGS.push(`[CFG] rev=${s.config.revision} ${s.pool.bytes_used}/${s.pool.bytes_max}B OK`);return PR(s);}if(k==='reprobe'){s.last_error=null;sy();MLOGS.push('[HAL] reprobe OK');return PR(s);}if(k==='rollback'){s.config.mode='off';sy();MLOGS.push('[HAL] rollback OK');return PR(s);}if(k==='logs')return PR({lines:MLOGS.slice(-160)});return PR(JS({preview:true,state:s,logs:MLOGS},null,2));}
+
+const fireH=k=>{const [u,spec]=HAP[k]||HAP.tick;hTs=pn();hBusy++;xR('cmd vibrator_manager synced -f -B -u '+u+' -d a2h_t '+spec+' >/dev/null 2>&1 || true',1500).catch(()=>{}).finally(()=>{hBusy=max(0,hBusy-1);if(!hBusy&&hPend){const nk=hPend;hPend=null;if(!D.hidden)fireH(nk);}});};
+const hap=(k,force)=>{if(!hapOn&&!force)return;const [,,nv]=HAP[k]||HAP.tick,now=pn(),pri=!!(force||HPRI.has(k));if(!pri&&now-hTs<30)return;if(demo){hTs=now;try{navigator.vibrate?.(nv);}catch(e){}return;}if(hBusy){if(force&&hBusy<2){fireH(k);return;}if(pri)hPend=k;return;}fireH(k);};
+const aT=m=>{const md=m==='dark'||m==='light'?m:'system',ef=md==='system'?(matchMedia?.('(prefers-color-scheme: dark)').matches?'dark':'light'):md;R.dataset.themeMode=md;R.dataset.theme=ef;ls('a2h_v2_theme',md);$('mt').content=ef==='dark'?'#000000':'#F7F7F7';try{K()?.setSystemBarsDark?.(ef==='dark');}catch(e){}if(tab==='console'&&!D.hidden)dF(pn(),1);};
+const aAcc=id=>{const k=ACM[id]?id:'blue';R.dataset.accent=k;ls('a2h_v2_accent',k);if(tab==='console'&&!D.hidden)dF(pn(),1);};
+const isRM=()=>rm==='on'||(rm==='auto'&&matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+const toast=(msg,t)=>{const e=$('tst');e.textContent=msg;e.className='tst show'+(t?' '+t:'');clearTimeout(tTmr);tTmr=setTimeout(()=>e.classList.remove('show'),2200);};
+const reprobe=()=>act('reprobe','探测中…',x=>'探测完成: '+x.sync_state,1);
+const syncAcc=k=>{const el=$(AEL(k)),hd=$('ach-'+k),op=!!accS[k];if(el)el.classList.toggle('open',op);if(hd){sa(hd,'aria-expanded',op?'true':'false');if(k==='sysDrawer')hd.classList.toggle('open',op);}},togAcc=(k,si)=>{accS[k]=accS[k]?0:1;ss('a2h_v2_acc',JS(accS));syncAcc(k);if(!si)hap('tick');if(k==='labLog'&&accS.labLog){rLg();if(!logs.length)lL();}};
+Object.keys(ADEF).forEach(k=>{syncAcc(k);on('ach-'+k,()=>togAcc(k));});
+
+const shocks=[];let raf=0,cE=.35,cvW=0,cvH=0,cvD=1,cvX=null;const {sin,cos,min,max,floor,hypot,round,PI}=Math;
+const stopR=()=>{if(raf){cancelAnimationFrame(raf);raf=0;}},stopP=()=>{if(pTmr){clearInterval(pTmr);pTmr=0;}};
+function syncCv(){const c=$('cv');if(!c||tab!=='console'||D.hidden)return 0;const rc=c.getBoundingClientRect();if(rc.width<10||rc.height<10)return 0;const dpr=min(window.devicePixelRatio||1,2),w=round(rc.width*dpr),h=round(rc.height*dpr);cvW=rc.width;cvH=rc.height;cvD=dpr;if(c.width!==w||c.height!==h){c.width=w;c.height=h;}if(!cvX)cvX=c.getContext('2d');return cvX?1:0;}
+function dF(now,once){
+if(D.hidden||tab!=='console'){stopR();return;}if((cvW<10||!cvX)&&!syncCv())return;
+const x=cvX,rw=cvW,rh=cvH;x.setTransform(cvD,0,0,cvD,0,0);x.clearRect(0,0,rw,rh);
+const dk=R.dataset.theme==='dark',at=ACM[R.dataset.accent]||AC[0],ac=dk?at[3]:at[2],wb=dk?at[5]:at[4],ok=dk?'#30D158':'#22B563',wn=dk?'#FFA726':'#EB8A0F',er=dk?'#F12522':'#E94634';
+const s0=st?.sync_state||'bootstrapping',md=st?.config?.mode||'whitelist',hot=!!(st?.playback?.playing||st?.hardware?.haptics_source==='A2H');
+let a=ac,b=wb,tE=.3;if(s0==='unsupported'||s0==='error'){a=er;b=wn;tE=.42;}else if(s0==='applying'||s0==='resyncing'||s0==='bootstrapping'){a=wn;b=ac;tE=.64;}else if(md==='off'||s0==='ready_idle'){tE=.16;}else if(md==='global'){tE=hot?.88:.58;}else{b=ok;tE=hot?.78:.48;}
+cE+=(tE-cE)*.08;const cx=rw*.8,cy=rh*.34,mR=hypot(rw,rh)*.82,t=(isRM()?2.4:now*.001)*(.68+cE*.82),g=x.createRadialGradient(cx,cy,6,cx,cy,mR*.64);
+g.addColorStop(0,a+(dk?'2E':'26'));g.addColorStop(.52,b+(dk?'16':'12'));g.addColorStop(1,'transparent');x.globalAlpha=1;x.fillStyle=g;x.fillRect(0,0,rw,rh);
+for(let i=0;i<6;i++){const ph=(t*.22+i/6)%1,rad=16+ph*mR*.76;x.beginPath();for(let k=0;k<=48;k++){const ag=k/48*PI*2,w0=sin(ag*3+t*1.5+i)*3.2*cE+cos(ag*5-t*1.05)*1.6*cE,px=cx+cos(ag)*(rad+w0),py=cy+sin(ag)*(rad+w0);k?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.strokeStyle=i%2?b:a;x.globalAlpha=min(dk?.34:.32,sin(ph*PI)*(.09+cE*.21));x.lineWidth=1.15+cE*.7;x.stroke();}
+for(let i=shocks.length-1;i>=0;i--){const sh=shocks[i],age=(now-sh.t)/780;if(age>=1){shocks.splice(i,1);continue;}x.beginPath();x.arc(sh.x,sh.y,10+(1-(1-age)**3)*mR*.64,0,PI*2);x.strokeStyle=a;x.globalAlpha=(1-age)*(dk?.56:.52);x.lineWidth=2.3*(1-age*.55);x.stroke();if(age>.12){const eA=(age-.12)/.88;x.beginPath();x.arc(sh.x,sh.y,8+(1-(1-eA)**3)*mR*.42,0,PI*2);x.strokeStyle=b;x.globalAlpha=(1-eA)*(dk?.30:.34);x.lineWidth=1.3*(1-eA*.5);x.stroke();}}
+if(!once)raf=!isRM()&&!D.hidden&&tab==='console'?requestAnimationFrame(ts=>dF(ts,0)):0;
+}
+const sL=()=>{stopR();if(tab==='console'&&!D.hidden){syncCv();dF(pn(),isRM()?1:0);}},sP=()=>{stopP();if(!D.hidden&&!demo)pTmr=setInterval(()=>{if(!D.hidden&&!demo&&!busy&&!pWl)ref(1);},8000);},workWl=()=>pWl||st?.config?.whitelist||[],setSp=(c,t)=>{$('sp').className='sp pr tn'+(c?' '+c:'');tx('stx',t);};
+
+const isBz=s=>s==='applying'||s==='resyncing'||s==='bootstrapping',isEr=s=>s==='unsupported'||s==='error';
+function rHdr(){
+const ttl={console:'A2HHook Lite',apps:'应用名单',lab:'实验室'}[tab]||'A2HHook Lite';tx('topMini',ttl);tx('topLarge',ttl);$('hAdd').hidden=tab!=='apps';if(!st)return;
+const s=st,s0=s.sync_state||'bootstrapping',md=s.config?.mode||'whitelist',hot=!!(s.playback?.playing&&s.hardware?.haptics_source==='A2H'),rev=s.verified_revision??s.config?.revision??0,bz=isBz(s0);
+if(demo)setSp('dm','预览模式 #'+rev);else if(s0==='verified_active')setSp('ok','已生效 #'+rev);else if(s0==='ready_idle')setSp('','已暂停 #'+rev);else if(bz)setSp('bz','同步中…');else setSp('er',s0==='unsupported'?'暂不支持':'需检查');
+if(tab==='console')tx('topSub',demo?`预览模式 · #${rev} · 外放就绪`:s0==='unsupported'?'当前 HAL 暂不支持':s0==='error'?`需检查 · #${rev}`:bz?'正在写入同步…':md==='off'||s0==='ready_idle'?`触感已暂停 · #${rev}`:hot?`随声共振中 · #${rev}`:`已生效 #${rev} · 外放就绪`);
+else if(tab==='apps'){const wl=workWl(),uB=pWl?pBytes(wl):(s.pool?.bytes_used??pBytes(wl));tx('topSub',`已选 ${wl.filter(x=>x.enabled).length} 款 · ${uB} / ${s.pool?.bytes_max||624} B`);}
+else{const h=s.hal||{};tx('topSub',`a2hd v2.0.0-lite · PID ${h.pid||'--'} · ${h.tier1_offsets_ok?'Tier-0/1 正常':'仅 Tier-0'}`);}
+}
+function rC(){
+if(!st)return;const s=st,h=s.hal||{},w=s.hardware||{},pl=s.pool||{},md=s.config?.mode||'whitelist',s0=s.sync_state||'bootstrapping',hs=w.haptics_source||'Off',hot=!!(s.playback?.playing&&hs==='A2H'),aN=pl.active_count||0,bz=isBz(s0),er=isEr(s0),t1=h.tier1_offsets_ok;
+tx('hh',s0==='unsupported'?'当前系统 HAL 暂不支持':s0==='error'?'触感同步遇到异常':bz?'正在唤醒原厂马达…':md==='off'?'触感已暂停':md==='global'?(hot?'正在随声共振':'全员开震 · 外放就绪'):(hot?'名单随声共振中':'白名单模式 · 精准共振'));
+tx('ht',er?'引擎需关注':bz?'正在同步…':md==='off'||s0==='ready_idle'?'静默待命':hot?'随声共振中':md==='global'?'原厂马达就绪 · 全局':`原厂马达就绪 · ${aN} 款应用`);
+$('ht').className='htag tn'+(er?' er':bz?' wn':md==='off'||s0==='ready_idle'?' mu':hot?' ok':'');
+tx('hm',er?'已安全保持原厂未改动 · 可前往实验室查看详情':md==='off'?'已交还系统原厂控制，随时一键唤醒':hot?'CS40L26 正在随外放律动 · 音量越大越饱满':md==='global'?'外放全场景生效 · 放首歌感受原厂共振':`仅名单内 ${aN} 款应用触发 · 其余保持安静`);
+tx('mh',md==='global'?'外放全场景生效 · 音量越大，律动越饱满':md==='whitelist'?`已选 ${aN} 款应用 · 仅名单内应用触发触感`:'原厂扬声器触感已暂停 · 随时一键恢复');
+const eb=$('he');if(s.last_error&&er){eb.hidden=false;tx('het',(s.last_error.code?s.last_error.code+': ':'')+(s.last_error.message||'异常'));}else eb.hidden=true;
+const seg=$('ms');seg.dataset.mode=md;seg.style.setProperty('--si',md==='global'?'0':md==='whitelist'?'1':'2');qa(seg,'button').forEach(b=>{sa(b,'aria-pressed',b.dataset.m===md?'true':'false');b.disabled=!!busy;});
+const sr=s.routes?.speaker||{capability:'supported',active:md!=='off',verified:s0==='verified_active',latency_ms:12},sOk=sr.active&&sr.verified&&s0!=='unsupported',lat=sr.latency_ms||12;
+tx('rs',sOk?(hot?`外放共振中 · ~${lat} ms`:`外放就绪 · ~${lat} ms`):(er?'等待适配':'待机中'));
+$('spkIc').className='icb'+(er?' er':hot?' ok':sOk?'':' mu');tx('spkSub',er?'已安全保持原厂音频服务 · 点击查看详情':sOk?`原厂直驱 · ~${lat} ms · CS40L26 ${hot?'共振中':'就绪'}`:'原厂通路待机中 · 切回全局或白名单即恢复');
+const sb=$('spkBg');sb.className='bg tn '+(er?'er':sOk?'ok':'');sb.textContent=er?'暂不支持':sOk?(hot?'共振中':'已就绪'):'已暂停';
+hm('spkKv',kv([['CS40L26 触感源',hs,'',hs==='A2H'?'ok':''],['当前路由',s.playback?.playing?'扬声器播放中':'扬声器待机'],['端到端延迟',`~${lat} ms`],['驱动后端',sr.backend||'tier0 原厂直驱']]));
+const ex=['background','bluetooth','usb'].filter(k=>{const c=s.routes?.[k]?.capability;return c==='supported'||c==='experimental';}),exE=$('extraRoutes');
+if(ex.length){const RN={background:'后台音乐触感',bluetooth:'蓝牙音乐触感',usb:'USB 设备触感'};exE.hidden=false;hm('extraRoutes',`<div class="card">${M(ex,k=>{const r=s.routes[k];return `<div class="pref fx jb g12"><div class="m0"><div class="pt">${RN[k]}</div><div class="ps">${esc(r.detail||'扩展路由已就绪')}</div></div><span class="bg ${r.active?'ok':'ac'}">${r.active?'已启用':'可启用'}</span></div>`;})}</div>`);}else exE.hidden=true;
+const rmb=$('rmBg'),rs=s.routes||{},cr=s.config?.routes||{};rmb.className='bg '+(t1?'ok':'ac');rmb.textContent=t1?'Tier-1 就绪':'规划中';
+hm('rmList',M([['后台音乐触感','Phase 2',t1?'ok':'ac',t1?'Tier-1 就绪':'规划中','突破前台音源限制，切后台或息屏听歌也能持续共振。',`偏移 ${t1?'0x521..0x548 已锁定':'待探测'} · ~${rs.background?.latency_ms||12} ms`],['蓝牙音乐触感','Phase 3','ac','规划中','侧链 DSP 音频分析与自适应延迟对齐，无线听歌同样带感。',`延迟对齐 ${cr.bluetooth?.latency_offset_ms||rs.bluetooth?.latency_ms||180} ms · A2DP / LE Audio`],['USB 设备触感','Phase 4','ac','规划中','Hi-Res 位精确只读分流，外接解码耳放音质与触感兼得。',`延迟对齐 ${cr.usb?.latency_offset_ms||rs.usb?.latency_ms||25} ms · 位精确直通`]],([t,ph,bc,bt,d,m])=>`<div class="rmi fc"><div class="fx jb g8"><span class="rmt">${t} <span class="cs">· ${ph}</span></span><span class="bg ${bc}">${bt}</span></div><div class="rmd">${d}</div><div class="rmm mn">${esc(m)}</div></div>`));
+}
+
+const mkApp=(p,l,isSys,inst)=>{const lb=l||MED[p]||p.split('.').pop()||p;return {package:p,label:l||'',lb,lbL:lb.toLowerCase(),pkgL:p.toLowerCase(),isSystem:!!isSys,inst:!!inst,isOff:OFFS.has(p),isMed:!!MED[p]};};
+function idxApps(list){apps=list.sort((a,b)=>(b.isOff-a.isOff)||(b.isMed-a.isMed)||cmpZh(a.lb,b.lb));appMap=new Map(apps.map(a=>[a.package,a]));}
+async function lA(){
+if(appsOk)return;appsOk=1;
+if(demo){idxApps([...Object.entries(MED).map(([p,l])=>mkApp(p,l,p==='com.miui.player',1)),mkApp('com.android.chrome','Chrome',0,1),mkApp('com.xiaomi.market','应用商店',1,1),mkApp('com.android.settings','系统设置',1,1)]);if(tab==='apps')rA();return;}
+const map=new Map(),k=K();
+try{if(k?.listPackages){const gl=async t=>{const r=await PR(k.listPackages(t));return Array.isArray(r)?r:typeof r==='string'?((()=>{try{return JP(r);}catch(e){return r.split(/\s+/).filter(Boolean);}})()):[];};(await gl('user')).forEach(p=>map.set(p,{package:p,label:MED[p]||'',isSystem:false}));(await gl('system')).forEach(p=>{if(!map.has(p))map.set(p,{package:p,label:MED[p]||'',isSystem:true});});if(k.getPackagesInfo&&map.size){const all=[...map.keys()];for(let i=0;i<all.length;i+=80){try{const ri=await PR(k.getPackagesInfo(JS(all.slice(i,i+80)))),arr=typeof ri==='string'?JP(ri):ri;if(Array.isArray(arr))arr.forEach(x=>{const p=x.packageName||x.package,e=p&&map.get(p);if(e){if(x.appLabel||x.label)e.label=x.appLabel||x.label;if(typeof x.isSystem==='boolean')e.isSystem=x.isSystem;}});}catch(e){}}}}}catch(e){}
+idxApps([...map.values()].map(a=>mkApp(a.package,a.label,a.isSystem,1)));if(tab==='apps')rA();
+}
+const detHtml=(a,inW)=>`<div class="app-det fc"><div class="app-det-info mn">包名: ${esc(a.package)} · 池占用 ${u8(a.package)+1} B · ${a.inst?'已安装':'未安装'}</div><div class="fx g8 fw"><button class="btn sm pr" data-cp="${esc(a.package)}">复制包名</button>${inW&&!a.isOff?`<button class="btn sm d pr" data-del="${esc(a.package)}">移出名单</button>`:''}</div></div>`;
+function rA(){
+if(!st)return;const wl=workWl(),wm=new Map(wl.map(x=>[x.package,x])),maxB=st.pool?.bytes_max||624,capB=max(1,maxB-1),uB=pWl?pBytes(wl):(st.pool?.bytes_used??pBytes(wl)),aN=wl.filter(x=>x.enabled).length,pct=min(100,round(uB/capB*100)),remB=max(0,capB-uB),rem=max(0,floor(remB/22));
+tx('ct',uB>=capB-14?`已选 ${aN} 款 · 名单空间已满`:`已选 ${aN} 款 · 还可添加约 ${rem} 款`);
+tx('capDesc',`双缓冲共享池上限 ${maxB} B（含 1 B 结尾哨兵），当前剩余 ${remB} B，最多 64 款应用。`);
+const fl=$('cf');fl.style.width=pct+'%';fl.className='cf'+(pct>=92?' fl':pct>=76?' wn':'');
+tx('cb',`${uB}/${maxB} B`);$('gb').hidden=st.config?.mode!=='global';tx('sysTrigTx',showSys?'系统应用 · 开':'系统应用 · 关');
+const sb=$('ach-sysDrawer');if(sb)sb.classList.toggle('on',!!showSys);if(tab==='apps')tx('topSub',`已选 ${aN} 款 · ${uB} / ${maxB} B`);
+const q=aQ.trim().toLowerCase(),recs=Object.entries(MED).filter(([p])=>!wm.get(p)?.enabled&&(showSys||OFFS.has(p)||!appMap.get(p)?.isSystem)).sort((a,b)=>(appMap.has(b[0])?1:0)-(appMap.has(a[0])?1:0)).slice(0,10);
+$('rcs').hidden=!recs.length||!!q;tx('rcc',recs.length+' 款可加');
+hm('rcp',M(recs,([p,n])=>`<button class="rec pr" data-rec="${esc(p)}">${ico(p,n[0].toUpperCase(),1)}<span><b style="display:block;font-size:13px">${esc(n)}</b><small class="ps">${appMap.has(p)?'已安装':'热门影音'}</small></span><span class="ra">+ 加入</span></button>`));
+const extra=[];for(const w of wl)if(!appMap.has(w.package))extra.push(mkApp(w.package,MED[w.package]||'',w.package==='com.miui.player',!appMap.size));
+const enOf=p=>wm.get(p)?.enabled?1:0,src=extra.length?[...apps,...extra]:apps;
+const rows=src.filter(a=>{const p=a.package,en=enOf(p);if(a.isSystem&&!showSys&&!en&&!a.isOff)return false;if((aF==='enabled'&&!en)||(aF==='media'&&!a.isMed))return false;return !q||a.lbL.includes(q)||a.pkgL.includes(q);}).sort((a,b)=>enOf(b.package)-enOf(a.package));
+tx('alc',`共 ${rows.length} 款${showSys?' · 含系统':''}`);
+hm('al',rows.length?M(rows,a=>{const p=a.package,ep=esc(p),en=!!enOf(p),inW=wm.has(p),op=expPkg===p,tg=a.isOff?'<span class="bg ac">官方</span>':a.isSystem?'<span class="bg">系统</span>':(!a.inst&&inW?'<span class="bg">手动</span>':'');return `<div class="app-row" data-pkg="${ep}"><div class="fx g12"><div class="app-tap fx g12 m0" data-exp="${ep}" role="button" tabindex="0" aria-expanded="${op?'true':'false'}">${ico(p,a.lb[0].toUpperCase(),0)}<div class="m0"><div class="fx g6"><span class="an">${esc(a.lb)}</span>${tg}</div><div class="apkg mn">${ep}</div></div></div>${sw(`data-tog="${ep}" aria-label="开关 ${esc(a.lb)} 音乐触感"`,en)}</div>${op?detHtml(a,inW):''}</div>`;}):`<div style="padding:24px 16px;text-align:center" class="ps">${showSys?'没有找到匹配的应用':'没有找到匹配的应用，试试搜索包名或展开「系统应用」'}</div>`);
+}
+function toggleExp(pkg){const prev=expPkg;expPkg=expPkg===pkg?'':pkg;hap('tick');const al=$('al');if(!al?.querySelector){rA();return;}const patch=(p,open)=>{const q=typeof CSS!=='undefined'&&CSS.escape?CSS.escape(p):p.replace(/"/g,'\\"'),row=al.querySelector(`.app-row[data-pkg="${q}"]`);if(!row)return;const tap=row.querySelector('.app-tap');if(tap)sa(tap,'aria-expanded',open?'true':'false');const old=row.querySelector('.app-det');if(old)old.remove();if(open){const a=appMap.get(p)||mkApp(p,MED[p]||'',p==='com.miui.player',0);row.insertAdjacentHTML('beforeend',detHtml(a,workWl().some(x=>x.package===p)));}};if(prev)patch(prev,0);if(expPkg)patch(expPkg,1);}
+function tA(pkg,en){if(!st)return;const cur=workWl().map(x=>({...x})),i=cur.findIndex(x=>x.package===pkg);if(i>=0)cur[i].enabled=en;else cur.push({package:pkg,enabled:en});const nb=pBytes(cur),mb=st.pool?.bytes_max||624;if(en&&!pFit(cur,mb)){hap('reject');const cc=$('cc');cc.classList.remove('shk');void cc.offsetWidth;cc.classList.add('shk');toast(cur.length>64?'最多支持 64 款应用':`名单空间已满 (${nb}/${mb} B)`,'er');rA();return;}hap(en?'toggle':'toggleOff');pWl=cur;rA();sC();}
+function sC(){clearTimeout(cTmr);setSp('bz','同步中…');cTmr=setTimeout(()=>commit({whitelist:pWl}),200);}
+async function commit(patch){if(!st)return;busy=1;const c=st.config;try{st=await ctl('commit --stdin',{expected_revision:c.revision,mode:patch.mode??c.mode,logging:patch.logging??c.logging,whitelist:patch.whitelist??c.whitelist,routes:c.routes});pWl=null;hap('thud');toast('已生效 #'+st.verified_revision,'ok');}catch(e){pWl=null;hap('reject');toast(e.message||'提交失败','er');if(e.code===73)await ref(1);}finally{busy=0;rAll();}}
+
+function rL(){
+if(!st)return;const h=st.hal||{},w=st.hardware||{},off=h.struct_offsets||{},pl=st.pool||{},hs=w.haptics_source||'Off',hot=hs==='A2H',t1=h.tier1_offsets_ok,rb=h.rollback_armed,rbT=rb?'160B 回滚就绪':'原厂未修改';
+tx('lrs',`PID ${h.pid||'--'} · ${t1?'Tier-0/1 正常':'仅 Tier-0'} · ${rbT}`);
+const tb=$('t1b');tb.className='bg '+(t1?'ok':'wn');tb.textContent=t1?'Tier-0+1':'仅 Tier-0';
+hm('hkg',kv([['HAL 进程',h.process||'--','s2'],['PID / 页大小',`${h.pid||'--'} · ${h.page_size||4096} B`],['回滚 / 自愈',`${rb?'160B 就绪':'原厂'} · ${h.restarts_recovered||0} 次`],['Build-ID',h.build_id||'--'],['ELF SHA-256',(h.elf_sha256||'--').slice(0,16)+'…'],['is_A2H_app / RW 池',`${h.is_a2h_app_va||'--'} / ${h.rw_pool_va||'--'}`,'s2'],['白名单池 / RW 尾洞',`${pl.bytes_used??pBytes(workWl())}/${pl.bytes_max||624} B · 尾洞 ${h.rw_tail_bytes||0} B`,'s2']]));
+hm('og',M(SO,([k,l])=>`<div class="oc"><b>${l}</b><span class="mn">${esc(off[k]||'--')}</span></div>`));
+$('hwIc').className='icb'+(hot?' ok':' mu');const hb=$('hwBg');hb.className='bg '+(hot?'ok':'');hb.textContent=hot?'A2H 激活':'待机 Off';
+hm('hwGrid',kv([['Haptics Source',hs,'',hot?'ok':''],['A2H Level',String(w.a2h_level??'--')],['DVL / SVC',`${w.dvl_algo_enable?'开':'关'} / ${w.svc_algo_enable?'开':'关'}`]]));
+tx('ar',`a2h_prop=${w.a2h_prop??'--'} · ASP Slot ${w.asp_a2h_slot??'0'} · /dev/snd/controlC0 · ${hot?'A2H ✓':'待机'}`);
+tx('rbb',rbT);$('lt').checked=Boolean(st.config?.logging);rLg();
+}
+const erL=u=>u.includes('ERR')||u.includes('FAIL');
+function rLg(){const fs=logs.filter(l=>{const u=l.toUpperCase();return lF==='all'||(lF==='err'&&erL(u))||(lF==='warn'&&u.includes('WARN'))||(lF==='hal'&&(u.includes('HAL')||u.includes('ALSA')))||(lF==='cfg'&&u.includes('CFG'));});tx('lc',accS.labLog?`${fs.length}/${logs.length} 行`:`${logs.length} 行 · 点击展开查看`);const b=$('lb');if(!fs.length){b.textContent='暂无日志';return;}b.innerHTML=M(fs,l=>{const u=l.toUpperCase(),c=erL(u)?'er':u.includes('WARN')?'wn':u.includes('OK')?'ok':'';return `<div class="ll ${c}">${esc(l)}</div>`;});b.scrollTop=b.scrollHeight;}
+async function lL(){try{const r=await ctl('logs --lines 160');logs=Array.isArray(r.lines)?r.lines:[];}catch(e){logs=['[ERR] '+(e.message||e)];}if(tab==='lab')rLg();}
+async function ref(silent){try{st=await ctl('status --json');if(!silent&&!demo)toast('状态已同步 #'+st.verified_revision,'ok');}catch(e){if(e.message==='NO_KSU'){demo=1;st=JP(JS(MOCK));}else if(!silent)toast('读取失败: '+e.message,'er');}rAll();if(!pTmr&&!demo&&!D.hidden)sP();}
+async function act(cmd,bTxt,okFn,refL){if(busy)return;busy=1;setSp('bz',bTxt);try{st=await ctl(cmd);hap('thud');toast(okFn(st),'ok');if(refL)lL();}catch(e){hap('reject');toast('失败: '+e.message,'er');}finally{busy=0;rAll();}}
+const oS=(t,h)=>{tx('sht',t);hm('shb',h);$('sbk').classList.add('open');sa($('sbk'),'aria-hidden','false');D.body.classList.add('mo');},cS=()=>{$('sbk').classList.remove('open');sa($('sbk'),'aria-hidden','true');D.body.classList.remove('mo');},clS=()=>{hap('tick');cS();};
+async function cpT(t,msg){try{await navigator.clipboard.writeText(t);}catch(e){const a=D.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';D.body.appendChild(a);a.select();D.execCommand('copy');a.remove();}toast(msg,'ok');hap('tick');}
+
+const acB=t=>`<span class="d0" id="acDot" style="background:${t[2]}"></span>${t[1]}`;
+function oSet(){
+hap('click');const tm=R.dataset.themeMode||'system',ak=R.dataset.accent||'blue',ac=ACM[ak]||AC[0],ti=tm==='light'?1:tm==='dark'?2:0;
+const sws=M(AC,([k,n,cl0])=>`<button class="si0 fc ${k===ak?'on':''}" data-acc-c="${k}" aria-label="${n}"><span class="sd0" style="background:${cl0}"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span class="sl0">${n}</span></button>`);
+oS('外观与触感',stH('色彩与外观')+`<div class="card"><div class="fc g10" style="padding:14px 16px"><div class="pt">主题模式</div><div class="seg" id="sTm" style="--si:${ti}" role="group" aria-label="主题模式"><div class="sth"></div>${M(sp2('system:跟随系统,light:浅色模式,dark:深色模式'),([k,l])=>`<button data-tm="${k}" aria-pressed="${tm===k?'true':'false'}">${l}</button>`)}</div></div>`+mkAcc('accentPick','','','','主题色','','全局控件与声场波纹同步配色','acLbl','pv',acB(ac),`<div class="fx jb g8" id="acRow">${sws}</div>`,accS.accentPick).replace('class="bg pv"','class="pv"')+'</div>'+stH('动效与触感')+'<div class="card">'+mkSw('sR','减少动态效果','关闭声场实时波纹与过渡动画，更省电安静',rm==='on')+mkSw('sH','界面触感反馈','点按开关、展开面板和轻触声场时提供线性马达回弹',hapOn)+'</div><div class="sh-foot">A2HHook Lite v2.0.0-lite (2000) · @bb_bomb · GPL-3.0-or-later</div>');
+on('sTm',e=>{const b=cl(e,'[data-tm]');if(!b)return;const m=b.dataset.tm;hap('tick');$('sTm').style.setProperty('--si',m==='light'?'1':m==='dark'?'2':'0');qa($('sTm'),'button').forEach(x=>sa(x,'aria-pressed',x===b?'true':'false'));aT(m);});
+on('ach-accentPick',()=>togAcc('accentPick'));
+on('acRow',e=>{const b=cl(e,'[data-acc-c]');if(!b)return;const k=b.dataset.accC,t=ACM[k];if(!t)return;hap('tick');aAcc(k);qa($('acRow'),'.si0').forEach(x=>x.classList.toggle('on',x===b));hm('acLbl',acB(t));});
+$('sR').onchange=e=>{rm=e.target.checked?'on':'auto';R.dataset.rm=rm==='on'?'1':'0';ls('a2h_v2_rm',rm);hap(e.target.checked?'toggle':'toggleOff');sL();};
+$('sH').onchange=e=>{hapOn=e.target.checked?1:0;ls('a2h_v2_haptics',hapOn?'on':'off');if(hapOn)hap('toggle');};
+}
+function oAbout(){hap('click');oS('关于 A2HHook Lite',`<div class="card" style="padding:14px"><div class="kvg">${kv([['版本','v2.0.0-lite (2000)'],['作者','@bb_bomb'],['运行环境',demo?'桌面预览模式':'KernelSU WebUI (JSON v2)','s2'],['开源协议','GPL-3.0-or-later','s2'],['第三方许可','THIRD_PARTY_NOTICES.md','s2']])}</div></div><div class="sha">${btn('p','了解','abOk')}</div>`);on('abOk',clS);}
+function oAp(){hap('click');oS('手动添加应用包名',`<p>输入需要启用音乐触感的 Android 包名（例如 <span class="mn">com.example.music</span>）：</p><input class="shi mn" id="ni" placeholder="com.netease.cloudmusic" maxlength="255" aria-label="应用包名"><div id="ne" style="font-size:12px;color:var(--er)" hidden></div><div class="sha">${btn('','取消','n0')}${btn('p','加入名单','n1')}</div>`);const inp=$('ni'),er=$('ne');setTimeout(()=>inp.focus(),60);on('n0',clS);const go=()=>{const p=inp.value.trim();if(!PRE.test(p)||u8(p)>255){er.textContent='包名格式不正确，应类似 com.example.app';er.hidden=false;hap('reject');return;}cS();tA(p,true);};on('n1',go);inp.onkeydown=e=>{if(e.key==='Enter')go();};}
+function oRb(){hap('click');oS('安全回滚至原厂 HAL',`<p>将安全还原补丁前备份的 160 B 原厂指令并清零共享池，模式切换为暂停。全程无需重启音频服务或手机。</p><div class="sha">${btn('','取消','r0')}${btn('d','确认回滚','r1')}</div>`);on('r0',clS);on('r1',()=>{hap('click');cS();act('rollback','回滚中…',()=>'已回滚至原厂 HAL',1);});}
+async function oDg(){hap('click');oS('完整诊断报告','<pre class="shc mn">正在生成…</pre>');try{const txt=await ctl('diag');hm('shb',`<pre class="shc mn">${esc(txt)}</pre><div class="sha">${btn('p','复制','d0')}${btn('','下载 .txt','d1')}</div>`);on('d0',()=>cpT(txt,'已复制诊断报告'));on('d1',()=>{hap('click');const u=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));const a=D.createElement('a');a.href=u;a.download='A2HHook-v2-diag.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);toast('已下载','ok');});}catch(e){hm('shb','<p style="color:var(--er)">生成失败: '+esc(e.message)+'</p>');}}
+
+function sT(t){hap('tick');if(tab===t){scrollTo({top:0,behavior:'smooth'});return;}tab=t;topC=0;$('topBar').classList.remove('compact');scrollTo({top:0});$('np').style.setProperty('--ti',String({console:0,apps:1,lab:2}[t]||0));qa($('np'),'.nb').forEach(b=>sa(b,'aria-selected',b.dataset.t===t?'true':'false'));['console','apps','lab'].forEach(k=>$('p-'+k).hidden=k!==t);rHdr();if(t==='console')rC();else if(t==='apps'){rA();lA();}else{rL();lL();}sL();}
+const rAll=()=>{rHdr();if(tab==='console')rC();else if(tab==='apps')rA();else rL();sL();},setM=m=>{if(st?.config?.mode===m){hap('tick');return;}hap(m==='off'?'toggleOff':'toggle');act('set-mode '+m,'切换中…',()=>({global:'全员开震已开启',whitelist:'已切回白名单模式',off:'音乐触感已暂停'}[m]));},wCh=(id,at,fn)=>on(id,e=>{const c=cl(e,'['+at+']');if(!c)return;hap('tick');qa($(id),'['+at+']').forEach(x=>{const a=x===c;x.classList.toggle('on',a);sa(x,'aria-pressed',a?'true':'false');});fn(c.getAttribute(at));});
+
+on('np',e=>{const b=cl(e,'.nb');if(b)sT(b.dataset.t);});on('sp',()=>{hap('tick');ref(0);});on('hAdd',oAp);on('tb',oSet);on('ab',oAbout);on('goApp',oSet);on('goAbout',oAbout);
+on('shx',clS);on('sbk',e=>{if(e.target===$('sbk'))clS();});ae(window,'keydown',e=>{if(e.key==='Escape')cS();});
+ae($('hc'),'pointerdown',e=>{if(cl(e,'#ms')||cl(e,'#he'))return;const r=$('cv').getBoundingClientRect();shocks.push({x:e.clientX-r.left,y:e.clientY-r.top,t:pn()});if(shocks.length>16)shocks.shift();hap('ripple');if(!raf&&tab==='console'&&!D.hidden)dF(pn(),isRM()?1:0);});
+on('ms',e=>{const b=cl(e,'button[data-m]');if(b)setM(b.dataset.m);});on('hrp',e=>{e.stopPropagation?.();hap('click');reprobe();});on('srp',()=>{hap('click');reprobe();});on('sga',()=>sT('apps'));
+on('swb',()=>setM('whitelist'));on('apb',oAp);on('rsb',()=>{hap('toggle');pWl=[...OFF.map(p=>({package:p,enabled:true})),...workWl().filter(x=>!OFFS.has(x.package))];rA();sC();});
+on('rcp',e=>{const c=cl(e,'[data-rec]');if(c)tA(c.dataset.rec,true);});
+$('as').oninput=e=>{aQ=e.target.value;$('asc').hidden=!aQ;clearTimeout(sTmr);sTmr=setTimeout(rA,60);};
+on('asc',()=>{hap('tick');clearTimeout(sTmr);aQ='';$('as').value='';$('asc').hidden=true;rA();});
+wCh('af','data-f',v=>{aF=v;rA();});wCh('lf','data-lf',v=>{lF=v;rLg();});
+$('sysT').onchange=e=>{showSys=e.target.checked?1:0;sa(e.target,'aria-checked',showSys?'true':'false');hap(showSys?'toggle':'toggleOff');rA();};
+ae($('al'),'change',e=>{const t=cl(e,'input[data-tog]');if(t)tA(t.dataset.tog,t.checked);});
+on('al',e=>{const cp=cl(e,'button[data-cp]');if(cp){cpT(cp.dataset.cp,'已复制包名');return;}const dl=cl(e,'button[data-del]');if(dl){hap('toggleOff');if(expPkg===dl.dataset.del)expPkg='';pWl=workWl().filter(x=>x.package!==dl.dataset.del);rA();sC();return;}const ex=cl(e,'[data-exp]');if(ex)toggleExp(ex.dataset.exp);});
+ae($('al'),'keydown',e=>{if(e.key==='Enter'||e.key===' '){const ex=cl(e,'[data-exp]');if(ex){e.preventDefault?.();toggleExp(ex.dataset.exp);}}});
+on('swp',()=>{const b=$('swp');b.classList.remove('go');void b.offsetWidth;b.classList.add('go');hap('sweep',1);toast('已激发共振扫频 (370 ms)','ok');});
+on('tr',e=>{const b=cl(e,'[data-ht]');if(b)hap(b.dataset.ht,1);});
+$('lt').onchange=e=>{hap(e.target.checked?'toggle':'toggleOff');commit({logging:e.target.checked});};
+on('rpb',()=>{hap('click');reprobe();});on('rlb',oRb);on('db',oDg);on('lrf',()=>{hap('tick');lL();});on('lcp',()=>cpT(logs.join('\n'),'日志已复制'));
+ae(window,'scroll',()=>{const y=window.scrollY||0,sh=D.documentElement.scrollHeight||0,hd=sh-(window.innerHeight||0);if(!topC&&y>28&&(hd>72||sh===0)){topC=1;$('topBar').classList.add('compact');}else if(topC&&y<10){topC=0;$('topBar').classList.remove('compact');}},{passive:true});
+ae(D,'visibilitychange',()=>{if(D.hidden){hPend=null;stopR();stopP();}else{sL();sP();if(!demo&&!busy&&!pWl)ref(1);}});
+if(typeof ResizeObserver==='function')new ResizeObserver(()=>{if(syncCv()&&!raf&&tab==='console'&&!D.hidden)dF(pn(),1);}).observe($('hc'));else ae(window,'resize',()=>{if(syncCv()&&!raf)dF(pn(),1);});
+matchMedia?.('(prefers-color-scheme: dark)')?.addEventListener?.('change',()=>{if(R.dataset.themeMode==='system')aT('system');});
+matchMedia?.('(prefers-reduced-motion: reduce)')?.addEventListener?.('change',sL);
+try{K()?.enableEdgeToEdge?.(true);}catch(e){}
+aAcc(ls('a2h_v2_accent')||'blue');aT(ls('a2h_v2_theme')||'system');ref(1);
+})();
+</script>
+</body>
+</html>
